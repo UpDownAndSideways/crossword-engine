@@ -1,0 +1,5089 @@
+[
+  {
+    "entry": "ACE",
+    "display": "ACE",
+    "score": 65,
+    "tags": [
+      "word"
+    ],
+    "stem": "ace"
+  },
+  {
+    "entry": "ACT",
+    "display": "ACT",
+    "score": 66,
+    "tags": [
+      "word"
+    ],
+    "stem": "act"
+  },
+  {
+    "entry": "ADD",
+    "display": "ADD",
+    "score": 67,
+    "tags": [
+      "word"
+    ],
+    "stem": "add"
+  },
+  {
+    "entry": "AGE",
+    "display": "AGE",
+    "score": 68,
+    "tags": [
+      "word"
+    ],
+    "stem": "age"
+  },
+  {
+    "entry": "AGO",
+    "display": "AGO",
+    "score": 69,
+    "tags": [
+      "word"
+    ],
+    "stem": "ago"
+  },
+  {
+    "entry": "AID",
+    "display": "AID",
+    "score": 70,
+    "tags": [
+      "word"
+    ],
+    "stem": "aid"
+  },
+  {
+    "entry": "AIM",
+    "display": "AIM",
+    "score": 71,
+    "tags": [
+      "word"
+    ],
+    "stem": "aim"
+  },
+  {
+    "entry": "AIR",
+    "display": "AIR",
+    "score": 72,
+    "tags": [
+      "word"
+    ],
+    "stem": "air"
+  },
+  {
+    "entry": "ALE",
+    "display": "ALE",
+    "score": 73,
+    "tags": [
+      "word"
+    ],
+    "stem": "ale"
+  },
+  {
+    "entry": "ALL",
+    "display": "ALL",
+    "score": 74,
+    "tags": [
+      "word"
+    ],
+    "stem": "all"
+  },
+  {
+    "entry": "AND",
+    "display": "AND",
+    "score": 75,
+    "tags": [
+      "word"
+    ],
+    "stem": "and"
+  },
+  {
+    "entry": "ANT",
+    "display": "ANT",
+    "score": 76,
+    "tags": [
+      "word"
+    ],
+    "stem": "ant"
+  },
+  {
+    "entry": "ANY",
+    "display": "ANY",
+    "score": 77,
+    "tags": [
+      "word"
+    ],
+    "stem": "any"
+  },
+  {
+    "entry": "APE",
+    "display": "APE",
+    "score": 78,
+    "tags": [
+      "word"
+    ],
+    "stem": "ape"
+  },
+  {
+    "entry": "ARC",
+    "display": "ARC",
+    "score": 79,
+    "tags": [
+      "word"
+    ],
+    "stem": "arc"
+  },
+  {
+    "entry": "ARE",
+    "display": "ARE",
+    "score": 80,
+    "tags": [
+      "word"
+    ],
+    "stem": "are"
+  },
+  {
+    "entry": "ARK",
+    "display": "ARK",
+    "score": 81,
+    "tags": [
+      "word"
+    ],
+    "stem": "ark"
+  },
+  {
+    "entry": "ARM",
+    "display": "ARM",
+    "score": 82,
+    "tags": [
+      "word"
+    ],
+    "stem": "arm"
+  },
+  {
+    "entry": "ART",
+    "display": "ART",
+    "score": 83,
+    "tags": [
+      "word"
+    ],
+    "stem": "art"
+  },
+  {
+    "entry": "ASH",
+    "display": "ASH",
+    "score": 84,
+    "tags": [
+      "word"
+    ],
+    "stem": "ash"
+  },
+  {
+    "entry": "ASK",
+    "display": "ASK",
+    "score": 85,
+    "tags": [
+      "word"
+    ],
+    "stem": "ask"
+  },
+  {
+    "entry": "ATE",
+    "display": "ATE",
+    "score": 86,
+    "tags": [
+      "word"
+    ],
+    "stem": "ate"
+  },
+  {
+    "entry": "AWE",
+    "display": "AWE",
+    "score": 87,
+    "tags": [
+      "word"
+    ],
+    "stem": "awe"
+  },
+  {
+    "entry": "AXE",
+    "display": "AXE",
+    "score": 88,
+    "tags": [
+      "word"
+    ],
+    "stem": "axe"
+  },
+  {
+    "entry": "BAD",
+    "display": "BAD",
+    "score": 89,
+    "tags": [
+      "word"
+    ],
+    "stem": "bad"
+  },
+  {
+    "entry": "BAG",
+    "display": "BAG",
+    "score": 90,
+    "tags": [
+      "word"
+    ],
+    "stem": "bag"
+  },
+  {
+    "entry": "BAN",
+    "display": "BAN",
+    "score": 91,
+    "tags": [
+      "word"
+    ],
+    "stem": "ban"
+  },
+  {
+    "entry": "BAR",
+    "display": "BAR",
+    "score": 92,
+    "tags": [
+      "word"
+    ],
+    "stem": "bar"
+  },
+  {
+    "entry": "BAT",
+    "display": "BAT",
+    "score": 93,
+    "tags": [
+      "word"
+    ],
+    "stem": "bat"
+  },
+  {
+    "entry": "BAY",
+    "display": "BAY",
+    "score": 94,
+    "tags": [
+      "word"
+    ],
+    "stem": "bay"
+  },
+  {
+    "entry": "BED",
+    "display": "BED",
+    "score": 65,
+    "tags": [
+      "word"
+    ],
+    "stem": "bed"
+  },
+  {
+    "entry": "BEE",
+    "display": "BEE",
+    "score": 66,
+    "tags": [
+      "word"
+    ],
+    "stem": "bee"
+  },
+  {
+    "entry": "BET",
+    "display": "BET",
+    "score": 67,
+    "tags": [
+      "word"
+    ],
+    "stem": "bet"
+  },
+  {
+    "entry": "BIG",
+    "display": "BIG",
+    "score": 68,
+    "tags": [
+      "word"
+    ],
+    "stem": "big"
+  },
+  {
+    "entry": "BIN",
+    "display": "BIN",
+    "score": 69,
+    "tags": [
+      "word"
+    ],
+    "stem": "bin"
+  },
+  {
+    "entry": "BIT",
+    "display": "BIT",
+    "score": 70,
+    "tags": [
+      "word"
+    ],
+    "stem": "bit"
+  },
+  {
+    "entry": "BOA",
+    "display": "BOA",
+    "score": 71,
+    "tags": [
+      "word"
+    ],
+    "stem": "boa"
+  },
+  {
+    "entry": "BOW",
+    "display": "BOW",
+    "score": 72,
+    "tags": [
+      "word"
+    ],
+    "stem": "bow"
+  },
+  {
+    "entry": "BOX",
+    "display": "BOX",
+    "score": 73,
+    "tags": [
+      "word"
+    ],
+    "stem": "box"
+  },
+  {
+    "entry": "BOY",
+    "display": "BOY",
+    "score": 74,
+    "tags": [
+      "word"
+    ],
+    "stem": "boy"
+  },
+  {
+    "entry": "BUD",
+    "display": "BUD",
+    "score": 75,
+    "tags": [
+      "word"
+    ],
+    "stem": "bud"
+  },
+  {
+    "entry": "BUG",
+    "display": "BUG",
+    "score": 76,
+    "tags": [
+      "word"
+    ],
+    "stem": "bug"
+  },
+  {
+    "entry": "BUS",
+    "display": "BUS",
+    "score": 77,
+    "tags": [
+      "word"
+    ],
+    "stem": "bus"
+  },
+  {
+    "entry": "BUT",
+    "display": "BUT",
+    "score": 78,
+    "tags": [
+      "word"
+    ],
+    "stem": "but"
+  },
+  {
+    "entry": "BUY",
+    "display": "BUY",
+    "score": 79,
+    "tags": [
+      "word"
+    ],
+    "stem": "buy"
+  },
+  {
+    "entry": "CAB",
+    "display": "CAB",
+    "score": 80,
+    "tags": [
+      "word"
+    ],
+    "stem": "cab"
+  },
+  {
+    "entry": "CAD",
+    "display": "CAD",
+    "score": 81,
+    "tags": [
+      "word"
+    ],
+    "stem": "cad"
+  },
+  {
+    "entry": "CAM",
+    "display": "CAM",
+    "score": 82,
+    "tags": [
+      "word"
+    ],
+    "stem": "cam"
+  },
+  {
+    "entry": "CAN",
+    "display": "CAN",
+    "score": 83,
+    "tags": [
+      "word"
+    ],
+    "stem": "can"
+  },
+  {
+    "entry": "CAP",
+    "display": "CAP",
+    "score": 84,
+    "tags": [
+      "word"
+    ],
+    "stem": "cap"
+  },
+  {
+    "entry": "CAR",
+    "display": "CAR",
+    "score": 85,
+    "tags": [
+      "word"
+    ],
+    "stem": "car"
+  },
+  {
+    "entry": "CAT",
+    "display": "CAT",
+    "score": 86,
+    "tags": [
+      "word"
+    ],
+    "stem": "cat"
+  },
+  {
+    "entry": "COB",
+    "display": "COB",
+    "score": 87,
+    "tags": [
+      "word"
+    ],
+    "stem": "cob"
+  },
+  {
+    "entry": "COD",
+    "display": "COD",
+    "score": 88,
+    "tags": [
+      "word"
+    ],
+    "stem": "cod"
+  },
+  {
+    "entry": "COG",
+    "display": "COG",
+    "score": 89,
+    "tags": [
+      "word"
+    ],
+    "stem": "cog"
+  },
+  {
+    "entry": "COP",
+    "display": "COP",
+    "score": 90,
+    "tags": [
+      "word"
+    ],
+    "stem": "cop"
+  },
+  {
+    "entry": "COT",
+    "display": "COT",
+    "score": 91,
+    "tags": [
+      "word"
+    ],
+    "stem": "cot"
+  },
+  {
+    "entry": "COW",
+    "display": "COW",
+    "score": 92,
+    "tags": [
+      "word"
+    ],
+    "stem": "cow"
+  },
+  {
+    "entry": "CRY",
+    "display": "CRY",
+    "score": 93,
+    "tags": [
+      "word"
+    ],
+    "stem": "cry"
+  },
+  {
+    "entry": "CUB",
+    "display": "CUB",
+    "score": 94,
+    "tags": [
+      "word"
+    ],
+    "stem": "cub"
+  },
+  {
+    "entry": "CUD",
+    "display": "CUD",
+    "score": 65,
+    "tags": [
+      "word"
+    ],
+    "stem": "cud"
+  },
+  {
+    "entry": "CUE",
+    "display": "CUE",
+    "score": 66,
+    "tags": [
+      "word"
+    ],
+    "stem": "cue"
+  },
+  {
+    "entry": "CUP",
+    "display": "CUP",
+    "score": 67,
+    "tags": [
+      "word"
+    ],
+    "stem": "cup"
+  },
+  {
+    "entry": "CUR",
+    "display": "CUR",
+    "score": 68,
+    "tags": [
+      "word"
+    ],
+    "stem": "cur"
+  },
+  {
+    "entry": "CUT",
+    "display": "CUT",
+    "score": 69,
+    "tags": [
+      "word"
+    ],
+    "stem": "cut"
+  },
+  {
+    "entry": "DAB",
+    "display": "DAB",
+    "score": 70,
+    "tags": [
+      "word"
+    ],
+    "stem": "dab"
+  },
+  {
+    "entry": "DAD",
+    "display": "DAD",
+    "score": 71,
+    "tags": [
+      "word"
+    ],
+    "stem": "dad"
+  },
+  {
+    "entry": "DAM",
+    "display": "DAM",
+    "score": 72,
+    "tags": [
+      "word"
+    ],
+    "stem": "dam"
+  },
+  {
+    "entry": "DAY",
+    "display": "DAY",
+    "score": 73,
+    "tags": [
+      "word"
+    ],
+    "stem": "day"
+  },
+  {
+    "entry": "DEN",
+    "display": "DEN",
+    "score": 74,
+    "tags": [
+      "word"
+    ],
+    "stem": "den"
+  },
+  {
+    "entry": "DEW",
+    "display": "DEW",
+    "score": 75,
+    "tags": [
+      "word"
+    ],
+    "stem": "dew"
+  },
+  {
+    "entry": "DID",
+    "display": "DID",
+    "score": 76,
+    "tags": [
+      "word"
+    ],
+    "stem": "did"
+  },
+  {
+    "entry": "DIE",
+    "display": "DIE",
+    "score": 77,
+    "tags": [
+      "word"
+    ],
+    "stem": "die"
+  },
+  {
+    "entry": "DIG",
+    "display": "DIG",
+    "score": 78,
+    "tags": [
+      "word"
+    ],
+    "stem": "dig"
+  },
+  {
+    "entry": "DIM",
+    "display": "DIM",
+    "score": 79,
+    "tags": [
+      "word"
+    ],
+    "stem": "dim"
+  },
+  {
+    "entry": "DIN",
+    "display": "DIN",
+    "score": 80,
+    "tags": [
+      "word"
+    ],
+    "stem": "din"
+  },
+  {
+    "entry": "DIP",
+    "display": "DIP",
+    "score": 81,
+    "tags": [
+      "word"
+    ],
+    "stem": "dip"
+  },
+  {
+    "entry": "DOC",
+    "display": "DOC",
+    "score": 82,
+    "tags": [
+      "word"
+    ],
+    "stem": "doc"
+  },
+  {
+    "entry": "DOE",
+    "display": "DOE",
+    "score": 83,
+    "tags": [
+      "word"
+    ],
+    "stem": "doe"
+  },
+  {
+    "entry": "DOG",
+    "display": "DOG",
+    "score": 84,
+    "tags": [
+      "word"
+    ],
+    "stem": "dog"
+  },
+  {
+    "entry": "DON",
+    "display": "DON",
+    "score": 85,
+    "tags": [
+      "word"
+    ],
+    "stem": "don"
+  },
+  {
+    "entry": "DOT",
+    "display": "DOT",
+    "score": 86,
+    "tags": [
+      "word"
+    ],
+    "stem": "dot"
+  },
+  {
+    "entry": "DRY",
+    "display": "DRY",
+    "score": 87,
+    "tags": [
+      "word"
+    ],
+    "stem": "dry"
+  },
+  {
+    "entry": "DUB",
+    "display": "DUB",
+    "score": 88,
+    "tags": [
+      "word"
+    ],
+    "stem": "dub"
+  },
+  {
+    "entry": "DUD",
+    "display": "DUD",
+    "score": 89,
+    "tags": [
+      "word"
+    ],
+    "stem": "dud"
+  },
+  {
+    "entry": "DUE",
+    "display": "DUE",
+    "score": 90,
+    "tags": [
+      "word"
+    ],
+    "stem": "due"
+  },
+  {
+    "entry": "DUG",
+    "display": "DUG",
+    "score": 91,
+    "tags": [
+      "word"
+    ],
+    "stem": "dug"
+  },
+  {
+    "entry": "DUO",
+    "display": "DUO",
+    "score": 92,
+    "tags": [
+      "word"
+    ],
+    "stem": "duo"
+  },
+  {
+    "entry": "DYE",
+    "display": "DYE",
+    "score": 93,
+    "tags": [
+      "word"
+    ],
+    "stem": "dye"
+  },
+  {
+    "entry": "EAR",
+    "display": "EAR",
+    "score": 94,
+    "tags": [
+      "word"
+    ],
+    "stem": "ear"
+  },
+  {
+    "entry": "EAT",
+    "display": "EAT",
+    "score": 65,
+    "tags": [
+      "word"
+    ],
+    "stem": "eat"
+  },
+  {
+    "entry": "EBB",
+    "display": "EBB",
+    "score": 66,
+    "tags": [
+      "word"
+    ],
+    "stem": "ebb"
+  },
+  {
+    "entry": "EEL",
+    "display": "EEL",
+    "score": 67,
+    "tags": [
+      "word"
+    ],
+    "stem": "eel"
+  },
+  {
+    "entry": "EGG",
+    "display": "EGG",
+    "score": 68,
+    "tags": [
+      "word"
+    ],
+    "stem": "egg"
+  },
+  {
+    "entry": "EGO",
+    "display": "EGO",
+    "score": 69,
+    "tags": [
+      "word"
+    ],
+    "stem": "ego"
+  },
+  {
+    "entry": "ELM",
+    "display": "ELM",
+    "score": 70,
+    "tags": [
+      "word"
+    ],
+    "stem": "elm"
+  },
+  {
+    "entry": "EMU",
+    "display": "EMU",
+    "score": 71,
+    "tags": [
+      "word"
+    ],
+    "stem": "emu"
+  },
+  {
+    "entry": "END",
+    "display": "END",
+    "score": 72,
+    "tags": [
+      "word"
+    ],
+    "stem": "end"
+  },
+  {
+    "entry": "ERA",
+    "display": "ERA",
+    "score": 73,
+    "tags": [
+      "word"
+    ],
+    "stem": "era"
+  },
+  {
+    "entry": "ERE",
+    "display": "ERE",
+    "score": 74,
+    "tags": [
+      "word"
+    ],
+    "stem": "ere"
+  },
+  {
+    "entry": "ERG",
+    "display": "ERG",
+    "score": 75,
+    "tags": [
+      "word"
+    ],
+    "stem": "erg"
+  },
+  {
+    "entry": "ERR",
+    "display": "ERR",
+    "score": 76,
+    "tags": [
+      "word"
+    ],
+    "stem": "err"
+  },
+  {
+    "entry": "ESA",
+    "display": "ESA",
+    "score": 72,
+    "tags": [
+      "acronym"
+    ],
+    "stem": "esa"
+  },
+  {
+    "entry": "ETC",
+    "display": "ETC.",
+    "score": 55,
+    "tags": [
+      "abbr"
+    ],
+    "stem": "etc"
+  },
+  {
+    "entry": "EVE",
+    "display": "EVE",
+    "score": 77,
+    "tags": [
+      "word"
+    ],
+    "stem": "eve"
+  },
+  {
+    "entry": "EWE",
+    "display": "EWE",
+    "score": 78,
+    "tags": [
+      "word"
+    ],
+    "stem": "ewe"
+  },
+  {
+    "entry": "EYE",
+    "display": "EYE",
+    "score": 79,
+    "tags": [
+      "word"
+    ],
+    "stem": "eye"
+  },
+  {
+    "entry": "FAN",
+    "display": "FAN",
+    "score": 80,
+    "tags": [
+      "word"
+    ],
+    "stem": "fan"
+  },
+  {
+    "entry": "FAR",
+    "display": "FAR",
+    "score": 81,
+    "tags": [
+      "word"
+    ],
+    "stem": "far"
+  },
+  {
+    "entry": "FAT",
+    "display": "FAT",
+    "score": 82,
+    "tags": [
+      "word"
+    ],
+    "stem": "fat"
+  },
+  {
+    "entry": "FAX",
+    "display": "FAX",
+    "score": 83,
+    "tags": [
+      "word"
+    ],
+    "stem": "fax"
+  },
+  {
+    "entry": "FED",
+    "display": "FED",
+    "score": 84,
+    "tags": [
+      "word"
+    ],
+    "stem": "fed"
+  },
+  {
+    "entry": "FEE",
+    "display": "FEE",
+    "score": 85,
+    "tags": [
+      "word"
+    ],
+    "stem": "fee"
+  },
+  {
+    "entry": "FEN",
+    "display": "FEN",
+    "score": 86,
+    "tags": [
+      "word"
+    ],
+    "stem": "fen"
+  },
+  {
+    "entry": "FEW",
+    "display": "FEW",
+    "score": 87,
+    "tags": [
+      "word"
+    ],
+    "stem": "few"
+  },
+  {
+    "entry": "FIB",
+    "display": "FIB",
+    "score": 88,
+    "tags": [
+      "word"
+    ],
+    "stem": "fib"
+  },
+  {
+    "entry": "FIG",
+    "display": "FIG",
+    "score": 89,
+    "tags": [
+      "word"
+    ],
+    "stem": "fig"
+  },
+  {
+    "entry": "FIN",
+    "display": "FIN",
+    "score": 90,
+    "tags": [
+      "word"
+    ],
+    "stem": "fin"
+  },
+  {
+    "entry": "FIR",
+    "display": "FIR",
+    "score": 91,
+    "tags": [
+      "word"
+    ],
+    "stem": "fir"
+  },
+  {
+    "entry": "FIT",
+    "display": "FIT",
+    "score": 92,
+    "tags": [
+      "word"
+    ],
+    "stem": "fit"
+  },
+  {
+    "entry": "FIX",
+    "display": "FIX",
+    "score": 93,
+    "tags": [
+      "word"
+    ],
+    "stem": "fix"
+  },
+  {
+    "entry": "FLU",
+    "display": "FLU",
+    "score": 94,
+    "tags": [
+      "word"
+    ],
+    "stem": "flu"
+  },
+  {
+    "entry": "FLY",
+    "display": "FLY",
+    "score": 65,
+    "tags": [
+      "word"
+    ],
+    "stem": "fly"
+  },
+  {
+    "entry": "FOB",
+    "display": "FOB",
+    "score": 66,
+    "tags": [
+      "word"
+    ],
+    "stem": "fob"
+  },
+  {
+    "entry": "FOE",
+    "display": "FOE",
+    "score": 67,
+    "tags": [
+      "word"
+    ],
+    "stem": "foe"
+  },
+  {
+    "entry": "FOG",
+    "display": "FOG",
+    "score": 68,
+    "tags": [
+      "word"
+    ],
+    "stem": "fog"
+  },
+  {
+    "entry": "FOP",
+    "display": "FOP",
+    "score": 69,
+    "tags": [
+      "word"
+    ],
+    "stem": "fop"
+  },
+  {
+    "entry": "FOR",
+    "display": "FOR",
+    "score": 70,
+    "tags": [
+      "word"
+    ],
+    "stem": "for"
+  },
+  {
+    "entry": "FOX",
+    "display": "FOX",
+    "score": 71,
+    "tags": [
+      "word"
+    ],
+    "stem": "fox"
+  },
+  {
+    "entry": "FRY",
+    "display": "FRY",
+    "score": 72,
+    "tags": [
+      "word"
+    ],
+    "stem": "fry"
+  },
+  {
+    "entry": "RUN",
+    "display": "RUN",
+    "score": 82,
+    "tags": [
+      "word"
+    ],
+    "stem": "run"
+  },
+  {
+    "entry": "ABLE",
+    "display": "ABLE",
+    "score": 60,
+    "tags": [
+      "word"
+    ],
+    "stem": "able"
+  },
+  {
+    "entry": "ACHE",
+    "display": "ACHE",
+    "score": 61,
+    "tags": [
+      "word"
+    ],
+    "stem": "ache"
+  },
+  {
+    "entry": "ACID",
+    "display": "ACID",
+    "score": 62,
+    "tags": [
+      "word"
+    ],
+    "stem": "acid"
+  },
+  {
+    "entry": "ACME",
+    "display": "ACME",
+    "score": 63,
+    "tags": [
+      "word"
+    ],
+    "stem": "acme"
+  },
+  {
+    "entry": "ACRE",
+    "display": "ACRE",
+    "score": 64,
+    "tags": [
+      "word"
+    ],
+    "stem": "acre"
+  },
+  {
+    "entry": "AGED",
+    "display": "AGED",
+    "score": 65,
+    "tags": [
+      "word"
+    ],
+    "stem": "aged"
+  },
+  {
+    "entry": "AIDE",
+    "display": "AIDE",
+    "score": 66,
+    "tags": [
+      "word"
+    ],
+    "stem": "aide"
+  },
+  {
+    "entry": "AJAR",
+    "display": "AJAR",
+    "score": 67,
+    "tags": [
+      "word"
+    ],
+    "stem": "ajar"
+  },
+  {
+    "entry": "AKIN",
+    "display": "AKIN",
+    "score": 68,
+    "tags": [
+      "word"
+    ],
+    "stem": "akin"
+  },
+  {
+    "entry": "ALAS",
+    "display": "ALAS",
+    "score": 69,
+    "tags": [
+      "word"
+    ],
+    "stem": "alas"
+  },
+  {
+    "entry": "ALLY",
+    "display": "ALLY",
+    "score": 70,
+    "tags": [
+      "word"
+    ],
+    "stem": "ally"
+  },
+  {
+    "entry": "ALMS",
+    "display": "ALMS",
+    "score": 71,
+    "tags": [
+      "word"
+    ],
+    "stem": "alms"
+  },
+  {
+    "entry": "ALOE",
+    "display": "ALOE",
+    "score": 72,
+    "tags": [
+      "word"
+    ],
+    "stem": "aloe"
+  },
+  {
+    "entry": "ALSO",
+    "display": "ALSO",
+    "score": 73,
+    "tags": [
+      "word"
+    ],
+    "stem": "also"
+  },
+  {
+    "entry": "ALTO",
+    "display": "ALTO",
+    "score": 74,
+    "tags": [
+      "word"
+    ],
+    "stem": "alto"
+  },
+  {
+    "entry": "AMID",
+    "display": "AMID",
+    "score": 75,
+    "tags": [
+      "word"
+    ],
+    "stem": "amid"
+  },
+  {
+    "entry": "AMMO",
+    "display": "AMMO",
+    "score": 76,
+    "tags": [
+      "word"
+    ],
+    "stem": "ammo"
+  },
+  {
+    "entry": "ANEW",
+    "display": "ANEW",
+    "score": 77,
+    "tags": [
+      "word"
+    ],
+    "stem": "anew"
+  },
+  {
+    "entry": "ANTE",
+    "display": "ANTE",
+    "score": 78,
+    "tags": [
+      "word"
+    ],
+    "stem": "ante"
+  },
+  {
+    "entry": "ANTI",
+    "display": "ANTI",
+    "score": 79,
+    "tags": [
+      "word"
+    ],
+    "stem": "anti"
+  },
+  {
+    "entry": "APEX",
+    "display": "APEX",
+    "score": 80,
+    "tags": [
+      "word"
+    ],
+    "stem": "apex"
+  },
+  {
+    "entry": "ARCH",
+    "display": "ARCH",
+    "score": 81,
+    "tags": [
+      "word"
+    ],
+    "stem": "arch"
+  },
+  {
+    "entry": "AREA",
+    "display": "AREA",
+    "score": 82,
+    "tags": [
+      "word"
+    ],
+    "stem": "area"
+  },
+  {
+    "entry": "ARIA",
+    "display": "ARIA",
+    "score": 83,
+    "tags": [
+      "word"
+    ],
+    "stem": "aria"
+  },
+  {
+    "entry": "ARID",
+    "display": "ARID",
+    "score": 84,
+    "tags": [
+      "word"
+    ],
+    "stem": "arid"
+  },
+  {
+    "entry": "ARMY",
+    "display": "ARMY",
+    "score": 85,
+    "tags": [
+      "word"
+    ],
+    "stem": "army"
+  },
+  {
+    "entry": "ARTS",
+    "display": "ARTS",
+    "score": 86,
+    "tags": [
+      "word"
+    ],
+    "stem": "arts"
+  },
+  {
+    "entry": "ASHY",
+    "display": "ASHY",
+    "score": 87,
+    "tags": [
+      "word"
+    ],
+    "stem": "ashy"
+  },
+  {
+    "entry": "ATOM",
+    "display": "ATOM",
+    "score": 88,
+    "tags": [
+      "word"
+    ],
+    "stem": "atom"
+  },
+  {
+    "entry": "ATOP",
+    "display": "ATOP",
+    "score": 89,
+    "tags": [
+      "word"
+    ],
+    "stem": "atop"
+  },
+  {
+    "entry": "AUNT",
+    "display": "AUNT",
+    "score": 90,
+    "tags": [
+      "word"
+    ],
+    "stem": "aunt"
+  },
+  {
+    "entry": "AURA",
+    "display": "AURA",
+    "score": 91,
+    "tags": [
+      "word"
+    ],
+    "stem": "aura"
+  },
+  {
+    "entry": "AUTO",
+    "display": "AUTO",
+    "score": 92,
+    "tags": [
+      "word"
+    ],
+    "stem": "auto"
+  },
+  {
+    "entry": "AVID",
+    "display": "AVID",
+    "score": 93,
+    "tags": [
+      "word"
+    ],
+    "stem": "avid"
+  },
+  {
+    "entry": "AVOW",
+    "display": "AVOW",
+    "score": 94,
+    "tags": [
+      "word"
+    ],
+    "stem": "avow"
+  },
+  {
+    "entry": "AWAY",
+    "display": "AWAY",
+    "score": 60,
+    "tags": [
+      "word"
+    ],
+    "stem": "away"
+  },
+  {
+    "entry": "AWED",
+    "display": "AWED",
+    "score": 61,
+    "tags": [
+      "word"
+    ],
+    "stem": "awed"
+  },
+  {
+    "entry": "AWRY",
+    "display": "AWRY",
+    "score": 62,
+    "tags": [
+      "word"
+    ],
+    "stem": "awry"
+  },
+  {
+    "entry": "AXIS",
+    "display": "AXIS",
+    "score": 80,
+    "tags": [
+      "word"
+    ],
+    "stem": "axis"
+  },
+  {
+    "entry": "AXLE",
+    "display": "AXLE",
+    "score": 63,
+    "tags": [
+      "word"
+    ],
+    "stem": "axle"
+  },
+  {
+    "entry": "BABE",
+    "display": "BABE",
+    "score": 64,
+    "tags": [
+      "word"
+    ],
+    "stem": "babe"
+  },
+  {
+    "entry": "BACK",
+    "display": "BACK",
+    "score": 65,
+    "tags": [
+      "word"
+    ],
+    "stem": "back"
+  },
+  {
+    "entry": "BADE",
+    "display": "BADE",
+    "score": 66,
+    "tags": [
+      "word"
+    ],
+    "stem": "bade"
+  },
+  {
+    "entry": "BAIL",
+    "display": "BAIL",
+    "score": 67,
+    "tags": [
+      "word"
+    ],
+    "stem": "bail"
+  },
+  {
+    "entry": "BAIT",
+    "display": "BAIT",
+    "score": 68,
+    "tags": [
+      "word"
+    ],
+    "stem": "bait"
+  },
+  {
+    "entry": "BAKE",
+    "display": "BAKE",
+    "score": 69,
+    "tags": [
+      "word"
+    ],
+    "stem": "bake"
+  },
+  {
+    "entry": "BALD",
+    "display": "BALD",
+    "score": 70,
+    "tags": [
+      "word"
+    ],
+    "stem": "bald"
+  },
+  {
+    "entry": "BALE",
+    "display": "BALE",
+    "score": 71,
+    "tags": [
+      "word"
+    ],
+    "stem": "bale"
+  },
+  {
+    "entry": "BALL",
+    "display": "BALL",
+    "score": 72,
+    "tags": [
+      "word"
+    ],
+    "stem": "ball"
+  },
+  {
+    "entry": "BALM",
+    "display": "BALM",
+    "score": 73,
+    "tags": [
+      "word"
+    ],
+    "stem": "balm"
+  },
+  {
+    "entry": "BAND",
+    "display": "BAND",
+    "score": 74,
+    "tags": [
+      "word"
+    ],
+    "stem": "band"
+  },
+  {
+    "entry": "BANE",
+    "display": "BANE",
+    "score": 75,
+    "tags": [
+      "word"
+    ],
+    "stem": "bane"
+  },
+  {
+    "entry": "BANG",
+    "display": "BANG",
+    "score": 76,
+    "tags": [
+      "word"
+    ],
+    "stem": "bang"
+  },
+  {
+    "entry": "BANK",
+    "display": "BANK",
+    "score": 77,
+    "tags": [
+      "word"
+    ],
+    "stem": "bank"
+  },
+  {
+    "entry": "BARE",
+    "display": "BARE",
+    "score": 78,
+    "tags": [
+      "word"
+    ],
+    "stem": "bare"
+  },
+  {
+    "entry": "BARK",
+    "display": "BARK",
+    "score": 79,
+    "tags": [
+      "word"
+    ],
+    "stem": "bark"
+  },
+  {
+    "entry": "BARN",
+    "display": "BARN",
+    "score": 80,
+    "tags": [
+      "word"
+    ],
+    "stem": "barn"
+  },
+  {
+    "entry": "BASE",
+    "display": "BASE",
+    "score": 81,
+    "tags": [
+      "word"
+    ],
+    "stem": "base"
+  },
+  {
+    "entry": "BASH",
+    "display": "BASH",
+    "score": 82,
+    "tags": [
+      "word"
+    ],
+    "stem": "bash"
+  },
+  {
+    "entry": "BASK",
+    "display": "BASK",
+    "score": 83,
+    "tags": [
+      "word"
+    ],
+    "stem": "bask"
+  },
+  {
+    "entry": "BASS",
+    "display": "BASS",
+    "score": 84,
+    "tags": [
+      "word"
+    ],
+    "stem": "bass"
+  },
+  {
+    "entry": "BATH",
+    "display": "BATH",
+    "score": 85,
+    "tags": [
+      "word"
+    ],
+    "stem": "bath"
+  },
+  {
+    "entry": "BAWD",
+    "display": "BAWD",
+    "score": 86,
+    "tags": [
+      "word"
+    ],
+    "stem": "bawd"
+  },
+  {
+    "entry": "BAWL",
+    "display": "BAWL",
+    "score": 87,
+    "tags": [
+      "word"
+    ],
+    "stem": "bawl"
+  },
+  {
+    "entry": "BEAD",
+    "display": "BEAD",
+    "score": 88,
+    "tags": [
+      "word"
+    ],
+    "stem": "bead"
+  },
+  {
+    "entry": "BEAK",
+    "display": "BEAK",
+    "score": 89,
+    "tags": [
+      "word"
+    ],
+    "stem": "beak"
+  },
+  {
+    "entry": "BEAM",
+    "display": "BEAM",
+    "score": 90,
+    "tags": [
+      "word"
+    ],
+    "stem": "beam"
+  },
+  {
+    "entry": "BEAN",
+    "display": "BEAN",
+    "score": 91,
+    "tags": [
+      "word"
+    ],
+    "stem": "bean"
+  },
+  {
+    "entry": "BEAR",
+    "display": "BEAR",
+    "score": 92,
+    "tags": [
+      "word"
+    ],
+    "stem": "bear"
+  },
+  {
+    "entry": "BEAT",
+    "display": "BEAT",
+    "score": 93,
+    "tags": [
+      "word"
+    ],
+    "stem": "beat"
+  },
+  {
+    "entry": "BEAU",
+    "display": "BEAU",
+    "score": 94,
+    "tags": [
+      "word"
+    ],
+    "stem": "beau"
+  },
+  {
+    "entry": "BECK",
+    "display": "BECK",
+    "score": 60,
+    "tags": [
+      "word"
+    ],
+    "stem": "beck"
+  },
+  {
+    "entry": "BEEF",
+    "display": "BEEF",
+    "score": 61,
+    "tags": [
+      "word"
+    ],
+    "stem": "beef"
+  },
+  {
+    "entry": "BEEN",
+    "display": "BEEN",
+    "score": 62,
+    "tags": [
+      "word"
+    ],
+    "stem": "been"
+  },
+  {
+    "entry": "BEER",
+    "display": "BEER",
+    "score": 63,
+    "tags": [
+      "word"
+    ],
+    "stem": "beer"
+  },
+  {
+    "entry": "BEET",
+    "display": "BEET",
+    "score": 64,
+    "tags": [
+      "word"
+    ],
+    "stem": "beet"
+  },
+  {
+    "entry": "BELL",
+    "display": "BELL",
+    "score": 65,
+    "tags": [
+      "word"
+    ],
+    "stem": "bell"
+  },
+  {
+    "entry": "BELT",
+    "display": "BELT",
+    "score": 66,
+    "tags": [
+      "word"
+    ],
+    "stem": "belt"
+  },
+  {
+    "entry": "BEND",
+    "display": "BEND",
+    "score": 67,
+    "tags": [
+      "word"
+    ],
+    "stem": "bend"
+  },
+  {
+    "entry": "BENT",
+    "display": "BENT",
+    "score": 68,
+    "tags": [
+      "word"
+    ],
+    "stem": "bent"
+  },
+  {
+    "entry": "BERG",
+    "display": "BERG",
+    "score": 69,
+    "tags": [
+      "word"
+    ],
+    "stem": "berg"
+  },
+  {
+    "entry": "BERM",
+    "display": "BERM",
+    "score": 70,
+    "tags": [
+      "word"
+    ],
+    "stem": "berm"
+  },
+  {
+    "entry": "BEST",
+    "display": "BEST",
+    "score": 71,
+    "tags": [
+      "word"
+    ],
+    "stem": "best"
+  },
+  {
+    "entry": "BETA",
+    "display": "BETA",
+    "score": 72,
+    "tags": [
+      "word"
+    ],
+    "stem": "beta"
+  },
+  {
+    "entry": "BIAS",
+    "display": "BIAS",
+    "score": 73,
+    "tags": [
+      "word"
+    ],
+    "stem": "bias"
+  },
+  {
+    "entry": "BLVD",
+    "display": "BLVD.",
+    "score": 56,
+    "tags": [
+      "abbr"
+    ],
+    "stem": "blvd"
+  },
+  {
+    "entry": "CANT",
+    "display": "CAN'T",
+    "score": 66,
+    "tags": [
+      "contraction",
+      "word"
+    ],
+    "stem": "cant"
+  },
+  {
+    "entry": "CLUE",
+    "display": "CLUE",
+    "score": 87,
+    "tags": [
+      "word"
+    ],
+    "stem": "clue"
+  },
+  {
+    "entry": "CODE",
+    "display": "CODE",
+    "score": 83,
+    "tags": [
+      "word"
+    ],
+    "stem": "code"
+  },
+  {
+    "entry": "CORE",
+    "display": "CORE",
+    "score": 81,
+    "tags": [
+      "word"
+    ],
+    "stem": "core"
+  },
+  {
+    "entry": "DATA",
+    "display": "DATA",
+    "score": 82,
+    "tags": [
+      "word"
+    ],
+    "stem": "data"
+  },
+  {
+    "entry": "DEPT",
+    "display": "DEPT.",
+    "score": 58,
+    "tags": [
+      "abbr"
+    ],
+    "stem": "dept"
+  },
+  {
+    "entry": "DONT",
+    "display": "DON'T",
+    "score": 68,
+    "tags": [
+      "contraction"
+    ],
+    "stem": "dont"
+  },
+  {
+    "entry": "FIRE",
+    "display": "FIRE",
+    "score": 85,
+    "tags": [
+      "word"
+    ],
+    "stem": "fire"
+  },
+  {
+    "entry": "GRID",
+    "display": "GRID",
+    "score": 85,
+    "tags": [
+      "word"
+    ],
+    "stem": "grid"
+  },
+  {
+    "entry": "HALO",
+    "display": "HALO",
+    "score": 79,
+    "tags": [
+      "word"
+    ],
+    "stem": "halo"
+  },
+  {
+    "entry": "ISNT",
+    "display": "ISN'T",
+    "score": 65,
+    "tags": [
+      "contraction"
+    ],
+    "stem": "isnt"
+  },
+  {
+    "entry": "MARS",
+    "display": "MARS",
+    "score": 75,
+    "tags": [
+      "word"
+    ],
+    "stem": "mars"
+  },
+  {
+    "entry": "MOON",
+    "display": "MOON",
+    "score": 76,
+    "tags": [
+      "word"
+    ],
+    "stem": "moon"
+  },
+  {
+    "entry": "NASA",
+    "display": "NASA",
+    "score": 85,
+    "tags": [
+      "acronym"
+    ],
+    "stem": "nasa"
+  },
+  {
+    "entry": "NODE",
+    "display": "NODE",
+    "score": 84,
+    "tags": [
+      "word"
+    ],
+    "stem": "node"
+  },
+  {
+    "entry": "NOVA",
+    "display": "NOVA",
+    "score": 77,
+    "tags": [
+      "word"
+    ],
+    "stem": "nova"
+  },
+  {
+    "entry": "PLAY",
+    "display": "PLAY",
+    "score": 85,
+    "tags": [
+      "word"
+    ],
+    "stem": "play"
+  },
+  {
+    "entry": "SETI",
+    "display": "SETI",
+    "score": 78,
+    "tags": [
+      "acronym"
+    ],
+    "stem": "seti"
+  },
+  {
+    "entry": "STAR",
+    "display": "STAR",
+    "score": 74,
+    "tags": [
+      "word"
+    ],
+    "stem": "star"
+  },
+  {
+    "entry": "TIME",
+    "display": "TIME",
+    "score": 88,
+    "tags": [
+      "word"
+    ],
+    "stem": "time"
+  },
+  {
+    "entry": "VOID",
+    "display": "VOID",
+    "score": 78,
+    "tags": [
+      "word"
+    ],
+    "stem": "void"
+  },
+  {
+    "entry": "WONT",
+    "display": "WON'T",
+    "score": 65,
+    "tags": [
+      "contraction"
+    ],
+    "stem": "wont"
+  },
+  {
+    "entry": "WORD",
+    "display": "WORD",
+    "score": 86,
+    "tags": [
+      "word"
+    ],
+    "stem": "word"
+  },
+  {
+    "entry": "ABUSE",
+    "display": "ABUSE",
+    "score": 64,
+    "tags": [
+      "word"
+    ],
+    "stem": "abuse"
+  },
+  {
+    "entry": "ADEPT",
+    "display": "ADEPT",
+    "score": 80,
+    "tags": [
+      "word"
+    ],
+    "stem": "adept"
+  },
+  {
+    "entry": "ALERT",
+    "display": "ALERT",
+    "score": 68,
+    "tags": [
+      "word"
+    ],
+    "stem": "alert"
+  },
+  {
+    "entry": "ALIVE",
+    "display": "ALIVE",
+    "score": 91,
+    "tags": [
+      "word"
+    ],
+    "stem": "alive"
+  },
+  {
+    "entry": "AMBER",
+    "display": "AMBER",
+    "score": 92,
+    "tags": [
+      "word"
+    ],
+    "stem": "amber"
+  },
+  {
+    "entry": "ANGEL",
+    "display": "ANGEL",
+    "score": 75,
+    "tags": [
+      "word"
+    ],
+    "stem": "angel"
+  },
+  {
+    "entry": "ANKLE",
+    "display": "ANKLE",
+    "score": 93,
+    "tags": [
+      "word"
+    ],
+    "stem": "ankle"
+  },
+  {
+    "entry": "APPLE",
+    "display": "APPLE",
+    "score": 62,
+    "tags": [
+      "word"
+    ],
+    "stem": "apple"
+  },
+  {
+    "entry": "ARBOR",
+    "display": "ARBOR",
+    "score": 94,
+    "tags": [
+      "word"
+    ],
+    "stem": "arbor"
+  },
+  {
+    "entry": "ARENA",
+    "display": "ARENA",
+    "score": 85,
+    "tags": [
+      "word"
+    ],
+    "stem": "arena"
+  },
+  {
+    "entry": "ARENT",
+    "display": "AREN'T",
+    "score": 64,
+    "tags": [
+      "contraction"
+    ],
+    "stem": "arent"
+  },
+  {
+    "entry": "ARGON",
+    "display": "ARGON",
+    "score": 95,
+    "tags": [
+      "word"
+    ],
+    "stem": "argon"
+  },
+  {
+    "entry": "AROMA",
+    "display": "AROMA",
+    "score": 96,
+    "tags": [
+      "word"
+    ],
+    "stem": "aroma"
+  },
+  {
+    "entry": "ARROW",
+    "display": "ARROW",
+    "score": 62,
+    "tags": [
+      "word"
+    ],
+    "stem": "arrow"
+  },
+  {
+    "entry": "ASSET",
+    "display": "ASSET",
+    "score": 63,
+    "tags": [
+      "word"
+    ],
+    "stem": "asset"
+  },
+  {
+    "entry": "ATLAS",
+    "display": "ATLAS",
+    "score": 64,
+    "tags": [
+      "word"
+    ],
+    "stem": "atlas"
+  },
+  {
+    "entry": "ATTIC",
+    "display": "ATTIC",
+    "score": 65,
+    "tags": [
+      "word"
+    ],
+    "stem": "attic"
+  },
+  {
+    "entry": "AUDIO",
+    "display": "AUDIO",
+    "score": 66,
+    "tags": [
+      "word"
+    ],
+    "stem": "audio"
+  },
+  {
+    "entry": "AUDIT",
+    "display": "AUDIT",
+    "score": 67,
+    "tags": [
+      "word"
+    ],
+    "stem": "audit"
+  },
+  {
+    "entry": "AVERT",
+    "display": "AVERT",
+    "score": 83,
+    "tags": [
+      "word"
+    ],
+    "stem": "avert"
+  },
+  {
+    "entry": "AVOID",
+    "display": "AVOID",
+    "score": 68,
+    "tags": [
+      "word"
+    ],
+    "stem": "avoid"
+  },
+  {
+    "entry": "AWAKE",
+    "display": "AWAKE",
+    "score": 69,
+    "tags": [
+      "word"
+    ],
+    "stem": "awake"
+  },
+  {
+    "entry": "AWARD",
+    "display": "AWARD",
+    "score": 70,
+    "tags": [
+      "word"
+    ],
+    "stem": "award"
+  },
+  {
+    "entry": "AWARE",
+    "display": "AWARE",
+    "score": 71,
+    "tags": [
+      "word"
+    ],
+    "stem": "aware"
+  },
+  {
+    "entry": "BADGE",
+    "display": "BADGE",
+    "score": 72,
+    "tags": [
+      "word"
+    ],
+    "stem": "badge"
+  },
+  {
+    "entry": "BAGEL",
+    "display": "BAGEL",
+    "score": 73,
+    "tags": [
+      "word"
+    ],
+    "stem": "bagel"
+  },
+  {
+    "entry": "BAKER",
+    "display": "BAKER",
+    "score": 74,
+    "tags": [
+      "word"
+    ],
+    "stem": "baker"
+  },
+  {
+    "entry": "BANJO",
+    "display": "BANJO",
+    "score": 77,
+    "tags": [
+      "word"
+    ],
+    "stem": "banjo"
+  },
+  {
+    "entry": "BASIL",
+    "display": "BASIL",
+    "score": 75,
+    "tags": [
+      "word"
+    ],
+    "stem": "basil"
+  },
+  {
+    "entry": "BASIN",
+    "display": "BASIN",
+    "score": 76,
+    "tags": [
+      "word"
+    ],
+    "stem": "basin"
+  },
+  {
+    "entry": "BASIS",
+    "display": "BASIS",
+    "score": 77,
+    "tags": [
+      "word"
+    ],
+    "stem": "basis"
+  },
+  {
+    "entry": "BATCH",
+    "display": "BATCH",
+    "score": 78,
+    "tags": [
+      "word"
+    ],
+    "stem": "batch"
+  },
+  {
+    "entry": "BEACH",
+    "display": "BEACH",
+    "score": 79,
+    "tags": [
+      "word"
+    ],
+    "stem": "beach"
+  },
+  {
+    "entry": "BEARD",
+    "display": "BEARD",
+    "score": 80,
+    "tags": [
+      "word"
+    ],
+    "stem": "beard"
+  },
+  {
+    "entry": "BEAST",
+    "display": "BEAST",
+    "score": 81,
+    "tags": [
+      "word"
+    ],
+    "stem": "beast"
+  },
+  {
+    "entry": "BEGIN",
+    "display": "BEGIN",
+    "score": 82,
+    "tags": [
+      "word"
+    ],
+    "stem": "begin"
+  },
+  {
+    "entry": "BEING",
+    "display": "BEING",
+    "score": 83,
+    "tags": [
+      "word"
+    ],
+    "stem": "being"
+  },
+  {
+    "entry": "BELOW",
+    "display": "BELOW",
+    "score": 84,
+    "tags": [
+      "word"
+    ],
+    "stem": "below"
+  },
+  {
+    "entry": "BENCH",
+    "display": "BENCH",
+    "score": 85,
+    "tags": [
+      "word"
+    ],
+    "stem": "bench"
+  },
+  {
+    "entry": "BERRY",
+    "display": "BERRY",
+    "score": 63,
+    "tags": [
+      "word"
+    ],
+    "stem": "berry"
+  },
+  {
+    "entry": "BIRCH",
+    "display": "BIRCH",
+    "score": 86,
+    "tags": [
+      "word"
+    ],
+    "stem": "birch"
+  },
+  {
+    "entry": "BIRTH",
+    "display": "BIRTH",
+    "score": 87,
+    "tags": [
+      "word"
+    ],
+    "stem": "birth"
+  },
+  {
+    "entry": "BISON",
+    "display": "BISON",
+    "score": 88,
+    "tags": [
+      "word"
+    ],
+    "stem": "bison"
+  },
+  {
+    "entry": "BLACK",
+    "display": "BLACK",
+    "score": 89,
+    "tags": [
+      "word"
+    ],
+    "stem": "black"
+  },
+  {
+    "entry": "BLADE",
+    "display": "BLADE",
+    "score": 90,
+    "tags": [
+      "word"
+    ],
+    "stem": "blade"
+  },
+  {
+    "entry": "BLAME",
+    "display": "BLAME",
+    "score": 91,
+    "tags": [
+      "word"
+    ],
+    "stem": "blame"
+  },
+  {
+    "entry": "BLAND",
+    "display": "BLAND",
+    "score": 92,
+    "tags": [
+      "word"
+    ],
+    "stem": "bland"
+  },
+  {
+    "entry": "BLANK",
+    "display": "BLANK",
+    "score": 93,
+    "tags": [
+      "word"
+    ],
+    "stem": "blank"
+  },
+  {
+    "entry": "BLAST",
+    "display": "BLAST",
+    "score": 94,
+    "tags": [
+      "word"
+    ],
+    "stem": "blast"
+  },
+  {
+    "entry": "BLAZE",
+    "display": "BLAZE",
+    "score": 95,
+    "tags": [
+      "word"
+    ],
+    "stem": "blaze"
+  },
+  {
+    "entry": "BLEAK",
+    "display": "BLEAK",
+    "score": 96,
+    "tags": [
+      "word"
+    ],
+    "stem": "bleak"
+  },
+  {
+    "entry": "BLEND",
+    "display": "BLEND",
+    "score": 62,
+    "tags": [
+      "word"
+    ],
+    "stem": "blend"
+  },
+  {
+    "entry": "BLESS",
+    "display": "BLESS",
+    "score": 63,
+    "tags": [
+      "word"
+    ],
+    "stem": "bless"
+  },
+  {
+    "entry": "BREAD",
+    "display": "BREAD",
+    "score": 77,
+    "tags": [
+      "word"
+    ],
+    "stem": "bread"
+  },
+  {
+    "entry": "BROOK",
+    "display": "BROOK",
+    "score": 88,
+    "tags": [
+      "word"
+    ],
+    "stem": "brook"
+  },
+  {
+    "entry": "CABIN",
+    "display": "CABIN",
+    "score": 79,
+    "tags": [
+      "word"
+    ],
+    "stem": "cabin"
+  },
+  {
+    "entry": "CELLO",
+    "display": "CELLO",
+    "score": 76,
+    "tags": [
+      "word"
+    ],
+    "stem": "cello"
+  },
+  {
+    "entry": "CHILI",
+    "display": "CHILI",
+    "score": 72,
+    "tags": [
+      "word"
+    ],
+    "stem": "chili"
+  },
+  {
+    "entry": "CHORD",
+    "display": "CHORD",
+    "score": 80,
+    "tags": [
+      "word"
+    ],
+    "stem": "chord"
+  },
+  {
+    "entry": "CLIFF",
+    "display": "CLIFF",
+    "score": 92,
+    "tags": [
+      "word"
+    ],
+    "stem": "cliff"
+  },
+  {
+    "entry": "CLOUD",
+    "display": "CLOUD",
+    "score": 64,
+    "tags": [
+      "word"
+    ],
+    "stem": "cloud"
+  },
+  {
+    "entry": "COMET",
+    "display": "COMET",
+    "score": 88,
+    "tags": [
+      "word"
+    ],
+    "stem": "comet"
+  },
+  {
+    "entry": "CREEK",
+    "display": "CREEK",
+    "score": 87,
+    "tags": [
+      "word"
+    ],
+    "stem": "creek"
+  },
+  {
+    "entry": "CREST",
+    "display": "CREST",
+    "score": 94,
+    "tags": [
+      "word"
+    ],
+    "stem": "crest"
+  },
+  {
+    "entry": "CROWN",
+    "display": "CROWN",
+    "score": 73,
+    "tags": [
+      "word"
+    ],
+    "stem": "crown"
+  },
+  {
+    "entry": "DRIVE",
+    "display": "DRIVE",
+    "score": 84,
+    "tags": [
+      "word"
+    ],
+    "stem": "drive"
+  },
+  {
+    "entry": "EAGER",
+    "display": "EAGER",
+    "score": 79,
+    "tags": [
+      "word"
+    ],
+    "stem": "eager"
+  },
+  {
+    "entry": "EARTH",
+    "display": "EARTH",
+    "score": 93,
+    "tags": [
+      "word"
+    ],
+    "stem": "earth"
+  },
+  {
+    "entry": "EMBER",
+    "display": "EMBER",
+    "score": 63,
+    "tags": [
+      "word"
+    ],
+    "stem": "ember"
+  },
+  {
+    "entry": "ENSUE",
+    "display": "ENSUE",
+    "score": 87,
+    "tags": [
+      "word"
+    ],
+    "stem": "ensue"
+  },
+  {
+    "entry": "ERODE",
+    "display": "ERODE",
+    "score": 70,
+    "tags": [
+      "word"
+    ],
+    "stem": "erode"
+  },
+  {
+    "entry": "FIRES",
+    "display": "FIRES",
+    "score": 87,
+    "tags": [
+      "word"
+    ],
+    "stem": "fire"
+  },
+  {
+    "entry": "FLAME",
+    "display": "FLAME",
+    "score": 68,
+    "tags": [
+      "word"
+    ],
+    "stem": "flame"
+  },
+  {
+    "entry": "FLUTE",
+    "display": "FLUTE",
+    "score": 75,
+    "tags": [
+      "word"
+    ],
+    "stem": "flute"
+  },
+  {
+    "entry": "GLEAM",
+    "display": "GLEAM",
+    "score": 71,
+    "tags": [
+      "word"
+    ],
+    "stem": "gleam"
+  },
+  {
+    "entry": "GLINT",
+    "display": "GLINT",
+    "score": 72,
+    "tags": [
+      "word"
+    ],
+    "stem": "glint"
+  },
+  {
+    "entry": "GRAPE",
+    "display": "GRAPE",
+    "score": 70,
+    "tags": [
+      "word"
+    ],
+    "stem": "grape"
+  },
+  {
+    "entry": "GUAVA",
+    "display": "GUAVA",
+    "score": 71,
+    "tags": [
+      "word"
+    ],
+    "stem": "guava"
+  },
+  {
+    "entry": "HAVEN",
+    "display": "HAVEN",
+    "score": 82,
+    "tags": [
+      "word"
+    ],
+    "stem": "haven"
+  },
+  {
+    "entry": "HEART",
+    "display": "HEART",
+    "score": 62,
+    "tags": [
+      "word"
+    ],
+    "stem": "heart"
+  },
+  {
+    "entry": "LASER",
+    "display": "LASER",
+    "score": 84,
+    "tags": [
+      "word"
+    ],
+    "stem": "laser"
+  },
+  {
+    "entry": "LEDGE",
+    "display": "LEDGE",
+    "score": 93,
+    "tags": [
+      "word"
+    ],
+    "stem": "ledge"
+  },
+  {
+    "entry": "LEMON",
+    "display": "LEMON",
+    "score": 64,
+    "tags": [
+      "word"
+    ],
+    "stem": "lemon"
+  },
+  {
+    "entry": "LIGHT",
+    "display": "LIGHT",
+    "score": 62,
+    "tags": [
+      "word"
+    ],
+    "stem": "light"
+  },
+  {
+    "entry": "LODGE",
+    "display": "LODGE",
+    "score": 80,
+    "tags": [
+      "word"
+    ],
+    "stem": "lodge"
+  },
+  {
+    "entry": "LUNAR",
+    "display": "LUNAR",
+    "score": 91,
+    "tags": [
+      "word"
+    ],
+    "stem": "lunar"
+  },
+  {
+    "entry": "MANGO",
+    "display": "MANGO",
+    "score": 65,
+    "tags": [
+      "word"
+    ],
+    "stem": "mango"
+  },
+  {
+    "entry": "MANOR",
+    "display": "MANOR",
+    "score": 77,
+    "tags": [
+      "word"
+    ],
+    "stem": "manor"
+  },
+  {
+    "entry": "MARSH",
+    "display": "MARSH",
+    "score": 89,
+    "tags": [
+      "word"
+    ],
+    "stem": "marsh"
+  },
+  {
+    "entry": "MELON",
+    "display": "MELON",
+    "score": 66,
+    "tags": [
+      "word"
+    ],
+    "stem": "melon"
+  },
+  {
+    "entry": "METER",
+    "display": "METER",
+    "score": 82,
+    "tags": [
+      "word"
+    ],
+    "stem": "meter"
+  },
+  {
+    "entry": "NIGHT",
+    "display": "NIGHT",
+    "score": 63,
+    "tags": [
+      "word"
+    ],
+    "stem": "night"
+  },
+  {
+    "entry": "NOVEL",
+    "display": "NOVEL",
+    "score": 85,
+    "tags": [
+      "word"
+    ],
+    "stem": "novel"
+  },
+  {
+    "entry": "OCEAN",
+    "display": "OCEAN",
+    "score": 85,
+    "tags": [
+      "word"
+    ],
+    "stem": "ocean"
+  },
+  {
+    "entry": "OLIVE",
+    "display": "OLIVE",
+    "score": 67,
+    "tags": [
+      "word"
+    ],
+    "stem": "olive"
+  },
+  {
+    "entry": "ONION",
+    "display": "ONION",
+    "score": 73,
+    "tags": [
+      "word"
+    ],
+    "stem": "onion"
+  },
+  {
+    "entry": "ORBIT",
+    "display": "ORBIT",
+    "score": 89,
+    "tags": [
+      "word"
+    ],
+    "stem": "orbit"
+  },
+  {
+    "entry": "ORGAN",
+    "display": "ORGAN",
+    "score": 78,
+    "tags": [
+      "word"
+    ],
+    "stem": "organ"
+  },
+  {
+    "entry": "PEACH",
+    "display": "PEACH",
+    "score": 68,
+    "tags": [
+      "word"
+    ],
+    "stem": "peach"
+  },
+  {
+    "entry": "PIANO",
+    "display": "PIANO",
+    "score": 74,
+    "tags": [
+      "word"
+    ],
+    "stem": "piano"
+  },
+  {
+    "entry": "PLAIN",
+    "display": "PLAIN",
+    "score": 90,
+    "tags": [
+      "word"
+    ],
+    "stem": "plain"
+  },
+  {
+    "entry": "PLAYS",
+    "display": "PLAYS",
+    "score": 86,
+    "tags": [
+      "word"
+    ],
+    "stem": "play"
+  },
+  {
+    "entry": "PLUMS",
+    "display": "PLUMS",
+    "score": 69,
+    "tags": [
+      "word"
+    ],
+    "stem": "plums"
+  },
+  {
+    "entry": "PLUTO",
+    "display": "PLUTO",
+    "score": 94,
+    "tags": [
+      "word"
+    ],
+    "stem": "pluto"
+  },
+  {
+    "entry": "PROSE",
+    "display": "PROSE",
+    "score": 84,
+    "tags": [
+      "word"
+    ],
+    "stem": "prose"
+  },
+  {
+    "entry": "RADAR",
+    "display": "RADAR",
+    "score": 82,
+    "tags": [
+      "acronym",
+      "word"
+    ],
+    "stem": "radar"
+  },
+  {
+    "entry": "READY",
+    "display": "READY",
+    "score": 78,
+    "tags": [
+      "word"
+    ],
+    "stem": "ready"
+  },
+  {
+    "entry": "REALM",
+    "display": "REALM",
+    "score": 76,
+    "tags": [
+      "word"
+    ],
+    "stem": "realm"
+  },
+  {
+    "entry": "RERUN",
+    "display": "RERUN",
+    "score": 89,
+    "tags": [
+      "word"
+    ],
+    "stem": "run"
+  },
+  {
+    "entry": "RESIN",
+    "display": "RESIN",
+    "score": 65,
+    "tags": [
+      "word"
+    ],
+    "stem": "resin"
+  },
+  {
+    "entry": "RIDGE",
+    "display": "RIDGE",
+    "score": 91,
+    "tags": [
+      "word"
+    ],
+    "stem": "ridge"
+  },
+  {
+    "entry": "RIVER",
+    "display": "RIVER",
+    "score": 86,
+    "tags": [
+      "word"
+    ],
+    "stem": "river"
+  },
+  {
+    "entry": "ROUTE",
+    "display": "ROUTE",
+    "score": 83,
+    "tags": [
+      "word"
+    ],
+    "stem": "route"
+  },
+  {
+    "entry": "RUNNY",
+    "display": "RUNNY",
+    "score": 90,
+    "tags": [
+      "word"
+    ],
+    "stem": "runny"
+  },
+  {
+    "entry": "SATES",
+    "display": "SATES",
+    "score": 67,
+    "tags": [
+      "word"
+    ],
+    "stem": "sates"
+  },
+  {
+    "entry": "SCUBA",
+    "display": "SCUBA",
+    "score": 80,
+    "tags": [
+      "acronym",
+      "word"
+    ],
+    "stem": "scuba"
+  },
+  {
+    "entry": "SENSE",
+    "display": "SENSE",
+    "score": 86,
+    "tags": [
+      "word"
+    ],
+    "stem": "sense"
+  },
+  {
+    "entry": "SHARE",
+    "display": "SHARE",
+    "score": 81,
+    "tags": [
+      "word"
+    ],
+    "stem": "share"
+  },
+  {
+    "entry": "SHIEL",
+    "display": "SHIEL",
+    "score": 75,
+    "tags": [
+      "word"
+    ],
+    "stem": "shiel"
+  },
+  {
+    "entry": "SHINE",
+    "display": "SHINE",
+    "score": 70,
+    "tags": [
+      "word"
+    ],
+    "stem": "shine"
+  },
+  {
+    "entry": "SLOPE",
+    "display": "SLOPE",
+    "score": 95,
+    "tags": [
+      "word"
+    ],
+    "stem": "slope"
+  },
+  {
+    "entry": "SOLAR",
+    "display": "SOLAR",
+    "score": 90,
+    "tags": [
+      "word"
+    ],
+    "stem": "solar"
+  },
+  {
+    "entry": "SPACE",
+    "display": "SPACE",
+    "score": 96,
+    "tags": [
+      "word"
+    ],
+    "stem": "space"
+  },
+  {
+    "entry": "SPARK",
+    "display": "SPARK",
+    "score": 69,
+    "tags": [
+      "word"
+    ],
+    "stem": "spark"
+  },
+  {
+    "entry": "STARE",
+    "display": "STARE",
+    "score": 72,
+    "tags": [
+      "word"
+    ],
+    "stem": "stare"
+  },
+  {
+    "entry": "STARS",
+    "display": "STARS",
+    "score": 73,
+    "tags": [
+      "word"
+    ],
+    "stem": "star"
+  },
+  {
+    "entry": "STONE",
+    "display": "STONE",
+    "score": 67,
+    "tags": [
+      "word"
+    ],
+    "stem": "stone"
+  },
+  {
+    "entry": "STORM",
+    "display": "STORM",
+    "score": 65,
+    "tags": [
+      "word"
+    ],
+    "stem": "storm"
+  },
+  {
+    "entry": "STREW",
+    "display": "STREW",
+    "score": 71,
+    "tags": [
+      "word"
+    ],
+    "stem": "strew"
+  },
+  {
+    "entry": "SWORD",
+    "display": "SWORD",
+    "score": 74,
+    "tags": [
+      "word"
+    ],
+    "stem": "sword"
+  },
+  {
+    "entry": "TEMPO",
+    "display": "TEMPO",
+    "score": 81,
+    "tags": [
+      "word"
+    ],
+    "stem": "tempo"
+  },
+  {
+    "entry": "TENOR",
+    "display": "TENOR",
+    "score": 69,
+    "tags": [
+      "word"
+    ],
+    "stem": "tenor"
+  },
+  {
+    "entry": "TIMES",
+    "display": "TIMES",
+    "score": 88,
+    "tags": [
+      "word"
+    ],
+    "stem": "time"
+  },
+  {
+    "entry": "TITAN",
+    "display": "TITAN",
+    "score": 95,
+    "tags": [
+      "word"
+    ],
+    "stem": "titan"
+  },
+  {
+    "entry": "TONER",
+    "display": "TONER",
+    "score": 74,
+    "tags": [
+      "word"
+    ],
+    "stem": "toner"
+  },
+  {
+    "entry": "TOWER",
+    "display": "TOWER",
+    "score": 76,
+    "tags": [
+      "word"
+    ],
+    "stem": "tower"
+  },
+  {
+    "entry": "TRACK",
+    "display": "TRACK",
+    "score": 82,
+    "tags": [
+      "word"
+    ],
+    "stem": "track"
+  },
+  {
+    "entry": "TRAIL",
+    "display": "TRAIL",
+    "score": 81,
+    "tags": [
+      "word"
+    ],
+    "stem": "trail"
+  },
+  {
+    "entry": "TREND",
+    "display": "TREND",
+    "score": 66,
+    "tags": [
+      "word"
+    ],
+    "stem": "trend"
+  },
+  {
+    "entry": "VALLE",
+    "display": "VALLE",
+    "score": 96,
+    "tags": [
+      "word"
+    ],
+    "stem": "valle"
+  },
+  {
+    "entry": "VENUS",
+    "display": "VENUS",
+    "score": 92,
+    "tags": [
+      "word"
+    ],
+    "stem": "venus"
+  },
+  {
+    "entry": "VERSE",
+    "display": "VERSE",
+    "score": 83,
+    "tags": [
+      "word"
+    ],
+    "stem": "verse"
+  },
+  {
+    "entry": "VILLA",
+    "display": "VILLA",
+    "score": 78,
+    "tags": [
+      "word"
+    ],
+    "stem": "villa"
+  },
+  {
+    "entry": "VIOLA",
+    "display": "VIOLA",
+    "score": 79,
+    "tags": [
+      "word"
+    ],
+    "stem": "viola"
+  },
+  {
+    "entry": "WATER",
+    "display": "WATER",
+    "score": 66,
+    "tags": [
+      "word"
+    ],
+    "stem": "water"
+  },
+  {
+    "entry": "APOLLO",
+    "display": "APOLLO",
+    "score": 87,
+    "tags": [
+      "proper",
+      "theme"
+    ],
+    "stem": "apollo"
+  },
+  {
+    "entry": "APPROX",
+    "display": "APPROX.",
+    "score": 52,
+    "tags": [
+      "abbr"
+    ],
+    "stem": "approx"
+  },
+  {
+    "entry": "AUTUMN",
+    "display": "AUTUMN",
+    "score": 88,
+    "tags": [
+      "word"
+    ],
+    "stem": "autumn"
+  },
+  {
+    "entry": "BASALT",
+    "display": "BASALT",
+    "score": 94,
+    "tags": [
+      "word"
+    ],
+    "stem": "basalt"
+  },
+  {
+    "entry": "BEACON",
+    "display": "BEACON",
+    "score": 80,
+    "tags": [
+      "word"
+    ],
+    "stem": "beacon"
+  },
+  {
+    "entry": "BREEZE",
+    "display": "BREEZE",
+    "score": 90,
+    "tags": [
+      "word"
+    ],
+    "stem": "breeze"
+  },
+  {
+    "entry": "BRIDGE",
+    "display": "BRIDGE",
+    "score": 75,
+    "tags": [
+      "word"
+    ],
+    "stem": "bridge"
+  },
+  {
+    "entry": "BRONZE",
+    "display": "BRONZE",
+    "score": 88,
+    "tags": [
+      "word"
+    ],
+    "stem": "bronze"
+  },
+  {
+    "entry": "CANYON",
+    "display": "CANYON",
+    "score": 69,
+    "tags": [
+      "word"
+    ],
+    "stem": "canyon"
+  },
+  {
+    "entry": "CARBON",
+    "display": "CARBON",
+    "score": 84,
+    "tags": [
+      "word"
+    ],
+    "stem": "carbon"
+  },
+  {
+    "entry": "CASTLE",
+    "display": "CASTLE",
+    "score": 82,
+    "tags": [
+      "word"
+    ],
+    "stem": "castle"
+  },
+  {
+    "entry": "COBALT",
+    "display": "COBALT",
+    "score": 89,
+    "tags": [
+      "word"
+    ],
+    "stem": "cobalt"
+  },
+  {
+    "entry": "COPPER",
+    "display": "COPPER",
+    "score": 87,
+    "tags": [
+      "word"
+    ],
+    "stem": "copper"
+  },
+  {
+    "entry": "COSMOS",
+    "display": "COSMOS",
+    "score": 71,
+    "tags": [
+      "word"
+    ],
+    "stem": "cosmos"
+  },
+  {
+    "entry": "DESERT",
+    "display": "DESERT",
+    "score": 67,
+    "tags": [
+      "word"
+    ],
+    "stem": "desert"
+  },
+  {
+    "entry": "FOREST",
+    "display": "FOREST",
+    "score": 65,
+    "tags": [
+      "word"
+    ],
+    "stem": "forest"
+  },
+  {
+    "entry": "FROSTY",
+    "display": "FROSTY",
+    "score": 93,
+    "tags": [
+      "word"
+    ],
+    "stem": "frosty"
+  },
+  {
+    "entry": "GALAXY",
+    "display": "GALAXY",
+    "score": 66,
+    "tags": [
+      "word"
+    ],
+    "stem": "galaxy"
+  },
+  {
+    "entry": "GARDEN",
+    "display": "GARDEN",
+    "score": 80,
+    "tags": [
+      "word"
+    ],
+    "stem": "garden"
+  },
+  {
+    "entry": "GLACIE",
+    "display": "GLACIE",
+    "score": 73,
+    "tags": [
+      "word"
+    ],
+    "stem": "glacie"
+  },
+  {
+    "entry": "GOLDEN",
+    "display": "GOLDEN",
+    "score": 86,
+    "tags": [
+      "word"
+    ],
+    "stem": "golden"
+  },
+  {
+    "entry": "GOTIME",
+    "display": "GO TIME",
+    "score": 70,
+    "tags": [
+      "multiword"
+    ],
+    "stem": "go time"
+  },
+  {
+    "entry": "GRANIT",
+    "display": "GRANIT",
+    "score": 93,
+    "tags": [
+      "word"
+    ],
+    "stem": "granit"
+  },
+  {
+    "entry": "HALLEY",
+    "display": "HALLEY",
+    "score": 80,
+    "tags": [
+      "proper",
+      "theme"
+    ],
+    "stem": "halley"
+  },
+  {
+    "entry": "HARBOR",
+    "display": "HARBOR",
+    "score": 77,
+    "tags": [
+      "word"
+    ],
+    "stem": "harbor"
+  },
+  {
+    "entry": "HUBBLE",
+    "display": "HUBBLE",
+    "score": 86,
+    "tags": [
+      "proper",
+      "theme"
+    ],
+    "stem": "hubble"
+  },
+  {
+    "entry": "ISLAND",
+    "display": "ISLAND",
+    "score": 71,
+    "tags": [
+      "word"
+    ],
+    "stem": "island"
+  },
+  {
+    "entry": "JUNGLE",
+    "display": "JUNGLE",
+    "score": 66,
+    "tags": [
+      "word"
+    ],
+    "stem": "jungle"
+  },
+  {
+    "entry": "KEPLER",
+    "display": "KEPLER",
+    "score": 85,
+    "tags": [
+      "proper",
+      "theme"
+    ],
+    "stem": "kepler"
+  },
+  {
+    "entry": "LAGOON",
+    "display": "LAGOON",
+    "score": 72,
+    "tags": [
+      "word"
+    ],
+    "stem": "lagoon"
+  },
+  {
+    "entry": "LAUNCH",
+    "display": "LAUNCH",
+    "score": 76,
+    "tags": [
+      "word"
+    ],
+    "stem": "launch"
+  },
+  {
+    "entry": "MARBLE",
+    "display": "MARBLE",
+    "score": 92,
+    "tags": [
+      "word"
+    ],
+    "stem": "marble"
+  },
+  {
+    "entry": "MARKET",
+    "display": "MARKET",
+    "score": 78,
+    "tags": [
+      "word"
+    ],
+    "stem": "market"
+  },
+  {
+    "entry": "METEOR",
+    "display": "METEOR",
+    "score": 70,
+    "tags": [
+      "word"
+    ],
+    "stem": "meteor"
+  },
+  {
+    "entry": "MODULE",
+    "display": "MODULE",
+    "score": 77,
+    "tags": [
+      "word"
+    ],
+    "stem": "module"
+  },
+  {
+    "entry": "MUSEUM",
+    "display": "MUSEUM",
+    "score": 84,
+    "tags": [
+      "word"
+    ],
+    "stem": "museum"
+  },
+  {
+    "entry": "NEBULA",
+    "display": "NEBULA",
+    "score": 67,
+    "tags": [
+      "word"
+    ],
+    "stem": "nebula"
+  },
+  {
+    "entry": "NICKEL",
+    "display": "NICKEL",
+    "score": 90,
+    "tags": [
+      "word"
+    ],
+    "stem": "nickel"
+  },
+  {
+    "entry": "PALACE",
+    "display": "PALACE",
+    "score": 81,
+    "tags": [
+      "word"
+    ],
+    "stem": "palace"
+  },
+  {
+    "entry": "PHOTON",
+    "display": "PHOTON",
+    "score": 81,
+    "tags": [
+      "word"
+    ],
+    "stem": "photon"
+  },
+  {
+    "entry": "PLANET",
+    "display": "PLANET",
+    "score": 65,
+    "tags": [
+      "word"
+    ],
+    "stem": "planet"
+  },
+  {
+    "entry": "PROTON",
+    "display": "PROTON",
+    "score": 82,
+    "tags": [
+      "word"
+    ],
+    "stem": "proton"
+  },
+  {
+    "entry": "PULSAR",
+    "display": "PULSAR",
+    "score": 69,
+    "tags": [
+      "word"
+    ],
+    "stem": "pulsar"
+  },
+  {
+    "entry": "QUARKS",
+    "display": "QUARKS",
+    "score": 83,
+    "tags": [
+      "word"
+    ],
+    "stem": "quarks"
+  },
+  {
+    "entry": "QUARTZ",
+    "display": "QUARTZ",
+    "score": 91,
+    "tags": [
+      "word"
+    ],
+    "stem": "quartz"
+  },
+  {
+    "entry": "QUASAR",
+    "display": "QUASAR",
+    "score": 68,
+    "tags": [
+      "word"
+    ],
+    "stem": "quasar"
+  },
+  {
+    "entry": "ROCKET",
+    "display": "ROCKET",
+    "score": 75,
+    "tags": [
+      "word"
+    ],
+    "stem": "rocket"
+  },
+  {
+    "entry": "SATURN",
+    "display": "SATURN",
+    "score": 72,
+    "tags": [
+      "word"
+    ],
+    "stem": "saturn"
+  },
+  {
+    "entry": "SENSOR",
+    "display": "SENSOR",
+    "score": 78,
+    "tags": [
+      "word"
+    ],
+    "stem": "sensor"
+  },
+  {
+    "entry": "SHOWER",
+    "display": "SHOWER",
+    "score": 92,
+    "tags": [
+      "word"
+    ],
+    "stem": "shower"
+  },
+  {
+    "entry": "SIGNAL",
+    "display": "SIGNAL",
+    "score": 79,
+    "tags": [
+      "word"
+    ],
+    "stem": "signal"
+  },
+  {
+    "entry": "SILVER",
+    "display": "SILVER",
+    "score": 85,
+    "tags": [
+      "word"
+    ],
+    "stem": "silver"
+  },
+  {
+    "entry": "SPRING",
+    "display": "SPRING",
+    "score": 86,
+    "tags": [
+      "word"
+    ],
+    "stem": "spring"
+  },
+  {
+    "entry": "SQUALL",
+    "display": "SQUALL",
+    "score": 91,
+    "tags": [
+      "word"
+    ],
+    "stem": "squall"
+  },
+  {
+    "entry": "SQUARE",
+    "display": "SQUARE",
+    "score": 79,
+    "tags": [
+      "word"
+    ],
+    "stem": "square"
+  },
+  {
+    "entry": "STREAM",
+    "display": "STREAM",
+    "score": 85,
+    "tags": [
+      "word"
+    ],
+    "stem": "stream"
+  },
+  {
+    "entry": "SUMMER",
+    "display": "SUMMER",
+    "score": 89,
+    "tags": [
+      "word"
+    ],
+    "stem": "summer"
+  },
+  {
+    "entry": "SUMMIT",
+    "display": "SUMMIT",
+    "score": 74,
+    "tags": [
+      "word"
+    ],
+    "stem": "summit"
+  },
+  {
+    "entry": "SUNSET",
+    "display": "SUNSET",
+    "score": 94,
+    "tags": [
+      "word"
+    ],
+    "stem": "sunset"
+  },
+  {
+    "entry": "TEMPLE",
+    "display": "TEMPLE",
+    "score": 83,
+    "tags": [
+      "word"
+    ],
+    "stem": "temple"
+  },
+  {
+    "entry": "TUNDRA",
+    "display": "TUNDRA",
+    "score": 68,
+    "tags": [
+      "word"
+    ],
+    "stem": "tundra"
+  },
+  {
+    "entry": "TUNNEL",
+    "display": "TUNNEL",
+    "score": 76,
+    "tags": [
+      "word"
+    ],
+    "stem": "tunnel"
+  },
+  {
+    "entry": "URANUS",
+    "display": "URANUS",
+    "score": 73,
+    "tags": [
+      "word"
+    ],
+    "stem": "uranus"
+  },
+  {
+    "entry": "VALLEY",
+    "display": "VALLEY",
+    "score": 70,
+    "tags": [
+      "word"
+    ],
+    "stem": "valley"
+  },
+  {
+    "entry": "WINTER",
+    "display": "WINTER",
+    "score": 87,
+    "tags": [
+      "word"
+    ],
+    "stem": "winter"
+  },
+  {
+    "entry": "ZENITH",
+    "display": "ZENITH",
+    "score": 74,
+    "tags": [
+      "word"
+    ],
+    "stem": "zenith"
+  },
+  {
+    "entry": "ANTENNA",
+    "display": "ANTENNA",
+    "score": 85,
+    "tags": [
+      "word"
+    ],
+    "stem": "antenna"
+  },
+  {
+    "entry": "AVIATOR",
+    "display": "AVIATOR",
+    "score": 84,
+    "tags": [
+      "word"
+    ],
+    "stem": "aviator"
+  },
+  {
+    "entry": "BIGBANG",
+    "display": "BIG BANG",
+    "score": 82,
+    "tags": [
+      "multiword",
+      "theme"
+    ],
+    "stem": "big bang"
+  },
+  {
+    "entry": "BOOSTER",
+    "display": "BOOSTER",
+    "score": 81,
+    "tags": [
+      "word"
+    ],
+    "stem": "booster"
+  },
+  {
+    "entry": "CAPSULE",
+    "display": "CAPSULE",
+    "score": 79,
+    "tags": [
+      "word"
+    ],
+    "stem": "capsule"
+  },
+  {
+    "entry": "CAPTAIN",
+    "display": "CAPTAIN",
+    "score": 80,
+    "tags": [
+      "word"
+    ],
+    "stem": "captain"
+  },
+  {
+    "entry": "CHANNEL",
+    "display": "CHANNEL",
+    "score": 69,
+    "tags": [
+      "word"
+    ],
+    "stem": "channel"
+  },
+  {
+    "entry": "COMPASS",
+    "display": "COMPASS",
+    "score": 70,
+    "tags": [
+      "word"
+    ],
+    "stem": "compass"
+  },
+  {
+    "entry": "CONCERT",
+    "display": "CONCERT",
+    "score": 76,
+    "tags": [
+      "word"
+    ],
+    "stem": "concert"
+  },
+  {
+    "entry": "CORONAE",
+    "display": "CORONAE",
+    "score": 76,
+    "tags": [
+      "word"
+    ],
+    "stem": "coronae"
+  },
+  {
+    "entry": "CRYSTAL",
+    "display": "CRYSTAL",
+    "score": 88,
+    "tags": [
+      "word"
+    ],
+    "stem": "crystal"
+  },
+  {
+    "entry": "DEEPSEA",
+    "display": "DEEP SEA",
+    "score": 72,
+    "tags": [
+      "multiword"
+    ],
+    "stem": "deep sea"
+  },
+  {
+    "entry": "DESTINY",
+    "display": "DESTINY",
+    "score": 89,
+    "tags": [
+      "word"
+    ],
+    "stem": "destiny"
+  },
+  {
+    "entry": "DIAMOND",
+    "display": "DIAMOND",
+    "score": 89,
+    "tags": [
+      "word"
+    ],
+    "stem": "diamond"
+  },
+  {
+    "entry": "ECLIPSE",
+    "display": "ECLIPSE",
+    "score": 68,
+    "tags": [
+      "word"
+    ],
+    "stem": "eclipse"
+  },
+  {
+    "entry": "EMERALD",
+    "display": "EMERALD",
+    "score": 90,
+    "tags": [
+      "word"
+    ],
+    "stem": "emerald"
+  },
+  {
+    "entry": "EQUINOX",
+    "display": "EQUINOX",
+    "score": 75,
+    "tags": [
+      "word"
+    ],
+    "stem": "equinox"
+  },
+  {
+    "entry": "ESTUARY",
+    "display": "ESTUARY",
+    "score": 68,
+    "tags": [
+      "word"
+    ],
+    "stem": "estuary"
+  },
+  {
+    "entry": "EXPLORE",
+    "display": "EXPLORE",
+    "score": 85,
+    "tags": [
+      "word"
+    ],
+    "stem": "explore"
+  },
+  {
+    "entry": "GALILEO",
+    "display": "GALILEO",
+    "score": 88,
+    "tags": [
+      "proper",
+      "theme"
+    ],
+    "stem": "galileo"
+  },
+  {
+    "entry": "GALLERY",
+    "display": "GALLERY",
+    "score": 75,
+    "tags": [
+      "word"
+    ],
+    "stem": "gallery"
+  },
+  {
+    "entry": "GRAVITY",
+    "display": "GRAVITY",
+    "score": 69,
+    "tags": [
+      "word"
+    ],
+    "stem": "gravity"
+  },
+  {
+    "entry": "HARMONY",
+    "display": "HARMONY",
+    "score": 78,
+    "tags": [
+      "word"
+    ],
+    "stem": "harmony"
+  },
+  {
+    "entry": "HORIZON",
+    "display": "HORIZON",
+    "score": 70,
+    "tags": [
+      "word"
+    ],
+    "stem": "horizon"
+  },
+  {
+    "entry": "INORBIT",
+    "display": "IN ORBIT",
+    "score": 74,
+    "tags": [
+      "multiword",
+      "theme"
+    ],
+    "stem": "in orbit"
+  },
+  {
+    "entry": "JOURNAL",
+    "display": "JOURNAL",
+    "score": 72,
+    "tags": [
+      "word"
+    ],
+    "stem": "journal"
+  },
+  {
+    "entry": "JOURNEY",
+    "display": "JOURNEY",
+    "score": 86,
+    "tags": [
+      "word"
+    ],
+    "stem": "journey"
+  },
+  {
+    "entry": "JUPITER",
+    "display": "JUPITER",
+    "score": 73,
+    "tags": [
+      "word"
+    ],
+    "stem": "jupiter"
+  },
+  {
+    "entry": "LANDING",
+    "display": "LANDING",
+    "score": 80,
+    "tags": [
+      "word"
+    ],
+    "stem": "landing"
+  },
+  {
+    "entry": "LANTERN",
+    "display": "LANTERN",
+    "score": 71,
+    "tags": [
+      "word"
+    ],
+    "stem": "lantern"
+  },
+  {
+    "entry": "LIBRARY",
+    "display": "LIBRARY",
+    "score": 73,
+    "tags": [
+      "word"
+    ],
+    "stem": "library"
+  },
+  {
+    "entry": "LIFTOFF",
+    "display": "LIFT OFF",
+    "score": 78,
+    "tags": [
+      "multiword",
+      "theme"
+    ],
+    "stem": "liftoff"
+  },
+  {
+    "entry": "MARINER",
+    "display": "MARINER",
+    "score": 83,
+    "tags": [
+      "word"
+    ],
+    "stem": "mariner"
+  },
+  {
+    "entry": "MEADOWS",
+    "display": "MEADOWS",
+    "score": 95,
+    "tags": [
+      "word"
+    ],
+    "stem": "meadows"
+  },
+  {
+    "entry": "MELODIC",
+    "display": "MELODIC",
+    "score": 79,
+    "tags": [
+      "word"
+    ],
+    "stem": "melodic"
+  },
+  {
+    "entry": "MERCURY",
+    "display": "MERCURY",
+    "score": 71,
+    "tags": [
+      "word"
+    ],
+    "stem": "mercury"
+  },
+  {
+    "entry": "MINERAL",
+    "display": "MINERAL",
+    "score": 92,
+    "tags": [
+      "word"
+    ],
+    "stem": "mineral"
+  },
+  {
+    "entry": "NEPTUNE",
+    "display": "NEPTUNE",
+    "score": 72,
+    "tags": [
+      "word"
+    ],
+    "stem": "neptune"
+  },
+  {
+    "entry": "ODYSSEY",
+    "display": "ODYSSEY",
+    "score": 87,
+    "tags": [
+      "word"
+    ],
+    "stem": "odyssey"
+  },
+  {
+    "entry": "PAYLOAD",
+    "display": "PAYLOAD",
+    "score": 83,
+    "tags": [
+      "word"
+    ],
+    "stem": "payload"
+  },
+  {
+    "entry": "PIONEER",
+    "display": "PIONEER",
+    "score": 81,
+    "tags": [
+      "word"
+    ],
+    "stem": "pioneer"
+  },
+  {
+    "entry": "PLATEAU",
+    "display": "PLATEAU",
+    "score": 94,
+    "tags": [
+      "word"
+    ],
+    "stem": "plateau"
+  },
+  {
+    "entry": "RADIANT",
+    "display": "RADIANT",
+    "score": 86,
+    "tags": [
+      "word"
+    ],
+    "stem": "radiant"
+  },
+  {
+    "entry": "SAPPHIR",
+    "display": "SAPPHIR",
+    "score": 91,
+    "tags": [
+      "word"
+    ],
+    "stem": "sapphir"
+  },
+  {
+    "entry": "SHUTTLE",
+    "display": "SHUTTLE",
+    "score": 78,
+    "tags": [
+      "word"
+    ],
+    "stem": "shuttle"
+  },
+  {
+    "entry": "SOLSTIC",
+    "display": "SOLSTIC",
+    "score": 74,
+    "tags": [
+      "word"
+    ],
+    "stem": "solstic"
+  },
+  {
+    "entry": "SUNSPOT",
+    "display": "SUNSPOT",
+    "score": 77,
+    "tags": [
+      "word"
+    ],
+    "stem": "sunspot"
+  },
+  {
+    "entry": "SYMPHON",
+    "display": "SYMPHON",
+    "score": 77,
+    "tags": [
+      "word"
+    ],
+    "stem": "symphon"
+  },
+  {
+    "entry": "TELEMET",
+    "display": "TELEMET",
+    "score": 84,
+    "tags": [
+      "word"
+    ],
+    "stem": "telemet"
+  },
+  {
+    "entry": "THEATER",
+    "display": "THEATER",
+    "score": 74,
+    "tags": [
+      "word"
+    ],
+    "stem": "theater"
+  },
+  {
+    "entry": "THERMAL",
+    "display": "THERMAL",
+    "score": 87,
+    "tags": [
+      "word"
+    ],
+    "stem": "thermal"
+  },
+  {
+    "entry": "THRUSTS",
+    "display": "THRUSTS",
+    "score": 82,
+    "tags": [
+      "word"
+    ],
+    "stem": "thrusts"
+  },
+  {
+    "entry": "VENTURE",
+    "display": "VENTURE",
+    "score": 88,
+    "tags": [
+      "word"
+    ],
+    "stem": "venture"
+  },
+  {
+    "entry": "VOLCANO",
+    "display": "VOLCANO",
+    "score": 93,
+    "tags": [
+      "word"
+    ],
+    "stem": "volcano"
+  },
+  {
+    "entry": "VOYAGER",
+    "display": "VOYAGER",
+    "score": 82,
+    "tags": [
+      "word"
+    ],
+    "stem": "voyager"
+  },
+  {
+    "entry": "ALTITUDE",
+    "display": "ALTITUDE",
+    "score": 89,
+    "tags": [
+      "word"
+    ],
+    "stem": "altitude"
+  },
+  {
+    "entry": "APHELION",
+    "display": "APHELION",
+    "score": 93,
+    "tags": [
+      "word"
+    ],
+    "stem": "aphelion"
+  },
+  {
+    "entry": "ASTEROID",
+    "display": "ASTEROID",
+    "score": 72,
+    "tags": [
+      "word"
+    ],
+    "stem": "asteroid"
+  },
+  {
+    "entry": "COSMICAL",
+    "display": "COSMICAL",
+    "score": 95,
+    "tags": [
+      "word"
+    ],
+    "stem": "cosmical"
+  },
+  {
+    "entry": "CREATIVE",
+    "display": "CREATIVE",
+    "score": 87,
+    "tags": [
+      "word"
+    ],
+    "stem": "creative"
+  },
+  {
+    "entry": "DISCOVER",
+    "display": "DISCOVER",
+    "score": 84,
+    "tags": [
+      "word"
+    ],
+    "stem": "discover"
+  },
+  {
+    "entry": "HARMONIC",
+    "display": "HARMONIC",
+    "score": 86,
+    "tags": [
+      "word"
+    ],
+    "stem": "harmonic"
+  },
+  {
+    "entry": "LATITUDE",
+    "display": "LATITUDE",
+    "score": 90,
+    "tags": [
+      "word"
+    ],
+    "stem": "latitude"
+  },
+  {
+    "entry": "MAGNETIC",
+    "display": "MAGNETIC",
+    "score": 77,
+    "tags": [
+      "word"
+    ],
+    "stem": "magnetic"
+  },
+  {
+    "entry": "MERIDIAN",
+    "display": "MERIDIAN",
+    "score": 91,
+    "tags": [
+      "word"
+    ],
+    "stem": "meridian"
+  },
+  {
+    "entry": "MONOLITH",
+    "display": "MONOLITH",
+    "score": 81,
+    "tags": [
+      "word"
+    ],
+    "stem": "monolith"
+  },
+  {
+    "entry": "MOUNTAIN",
+    "display": "MOUNTAIN",
+    "score": 82,
+    "tags": [
+      "word"
+    ],
+    "stem": "mountain"
+  },
+  {
+    "entry": "ORBITING",
+    "display": "ORBITING",
+    "score": 76,
+    "tags": [
+      "word"
+    ],
+    "stem": "orbiting"
+  },
+  {
+    "entry": "PARALLAX",
+    "display": "PARALLAX",
+    "score": 92,
+    "tags": [
+      "word"
+    ],
+    "stem": "parallax"
+  },
+  {
+    "entry": "PERIGEES",
+    "display": "PERIGEES",
+    "score": 94,
+    "tags": [
+      "word"
+    ],
+    "stem": "perigees"
+  },
+  {
+    "entry": "RADIATOR",
+    "display": "RADIATOR",
+    "score": 79,
+    "tags": [
+      "word"
+    ],
+    "stem": "radiator"
+  },
+  {
+    "entry": "SOLSTICE",
+    "display": "SOLSTICE",
+    "score": 75,
+    "tags": [
+      "word"
+    ],
+    "stem": "solstice"
+  },
+  {
+    "entry": "SPECTRUM",
+    "display": "SPECTRUM",
+    "score": 78,
+    "tags": [
+      "word"
+    ],
+    "stem": "spectrum"
+  },
+  {
+    "entry": "STARDUST",
+    "display": "STARDUST",
+    "score": 73,
+    "tags": [
+      "word"
+    ],
+    "stem": "stardust"
+  },
+  {
+    "entry": "SYMPHONY",
+    "display": "SYMPHONY",
+    "score": 85,
+    "tags": [
+      "word"
+    ],
+    "stem": "symphony"
+  },
+  {
+    "entry": "THRUSTER",
+    "display": "THRUSTER",
+    "score": 80,
+    "tags": [
+      "word"
+    ],
+    "stem": "thruster"
+  },
+  {
+    "entry": "TREASURE",
+    "display": "TREASURE",
+    "score": 83,
+    "tags": [
+      "word"
+    ],
+    "stem": "treasure"
+  },
+  {
+    "entry": "UNIVERSE",
+    "display": "UNIVERSE",
+    "score": 74,
+    "tags": [
+      "word"
+    ],
+    "stem": "universe"
+  },
+  {
+    "entry": "VELOCITY",
+    "display": "VELOCITY",
+    "score": 88,
+    "tags": [
+      "word"
+    ],
+    "stem": "velocity"
+  },
+  {
+    "entry": "ASTRONOMY",
+    "display": "ASTRONOMY",
+    "score": 75,
+    "tags": [
+      "word"
+    ],
+    "stem": "astronomy"
+  },
+  {
+    "entry": "BLACKHOLE",
+    "display": "BLACKHOLE",
+    "score": 80,
+    "tags": [
+      "word"
+    ],
+    "stem": "blackhole"
+  },
+  {
+    "entry": "COSMOLOGY",
+    "display": "COSMOLOGY",
+    "score": 84,
+    "tags": [
+      "word"
+    ],
+    "stem": "cosmology"
+  },
+  {
+    "entry": "EXOPLANET",
+    "display": "EXOPLANET",
+    "score": 83,
+    "tags": [
+      "word"
+    ],
+    "stem": "exoplanet"
+  },
+  {
+    "entry": "GRAVITONS",
+    "display": "GRAVITONS",
+    "score": 85,
+    "tags": [
+      "word"
+    ],
+    "stem": "gravitons"
+  },
+  {
+    "entry": "LIGHTYEAR",
+    "display": "LIGHTYEAR",
+    "score": 82,
+    "tags": [
+      "word"
+    ],
+    "stem": "lightyear"
+  },
+  {
+    "entry": "METEORITE",
+    "display": "METEORITE",
+    "score": 78,
+    "tags": [
+      "word"
+    ],
+    "stem": "meteorite"
+  },
+  {
+    "entry": "SATELLITE",
+    "display": "SATELLITE",
+    "score": 76,
+    "tags": [
+      "word"
+    ],
+    "stem": "satellite"
+  },
+  {
+    "entry": "SPACEWALK",
+    "display": "SPACEWALK",
+    "score": 81,
+    "tags": [
+      "word"
+    ],
+    "stem": "spacewalk"
+  },
+  {
+    "entry": "STARLIGHT",
+    "display": "STARLIGHT",
+    "score": 86,
+    "tags": [
+      "word"
+    ],
+    "stem": "starlight"
+  },
+  {
+    "entry": "SUPERNOVA",
+    "display": "SUPERNOVA",
+    "score": 79,
+    "tags": [
+      "word"
+    ],
+    "stem": "supernova"
+  },
+  {
+    "entry": "TELESCOPE",
+    "display": "TELESCOPE",
+    "score": 77,
+    "tags": [
+      "word"
+    ],
+    "stem": "telescope"
+  },
+  {
+    "entry": "ASTEROIDAL",
+    "display": "ASTEROIDAL",
+    "score": 81,
+    "tags": [
+      "word"
+    ],
+    "stem": "asteroidal"
+  },
+  {
+    "entry": "ASTRONAUTS",
+    "display": "ASTRONAUTS",
+    "score": 76,
+    "tags": [
+      "word"
+    ],
+    "stem": "astronauts"
+  },
+  {
+    "entry": "ATMOSPHERE",
+    "display": "ATMOSPHERE",
+    "score": 78,
+    "tags": [
+      "word"
+    ],
+    "stem": "atmosphere"
+  },
+  {
+    "entry": "CORONALINE",
+    "display": "CORONALINE",
+    "score": 87,
+    "tags": [
+      "word"
+    ],
+    "stem": "coronaline"
+  },
+  {
+    "entry": "EXPEDITION",
+    "display": "EXPEDITION",
+    "score": 86,
+    "tags": [
+      "word"
+    ],
+    "stem": "expedition"
+  },
+  {
+    "entry": "HELIOCENTR",
+    "display": "HELIOCENTR",
+    "score": 80,
+    "tags": [
+      "word"
+    ],
+    "stem": "heliocentr"
+  },
+  {
+    "entry": "IONOSPHERE",
+    "display": "IONOSPHERE",
+    "score": 79,
+    "tags": [
+      "word"
+    ],
+    "stem": "ionosphere"
+  },
+  {
+    "entry": "NAVIGATION",
+    "display": "NAVIGATION",
+    "score": 84,
+    "tags": [
+      "word"
+    ],
+    "stem": "navigation"
+  },
+  {
+    "entry": "PROPULSION",
+    "display": "PROPULSION",
+    "score": 83,
+    "tags": [
+      "word"
+    ],
+    "stem": "propulsion"
+  },
+  {
+    "entry": "REVOLUTION",
+    "display": "REVOLUTION",
+    "score": 85,
+    "tags": [
+      "word"
+    ],
+    "stem": "revolution"
+  },
+  {
+    "entry": "SPACECRAFT",
+    "display": "SPACECRAFT",
+    "score": 77,
+    "tags": [
+      "word"
+    ],
+    "stem": "spacecraft"
+  },
+  {
+    "entry": "TRAJECTORY",
+    "display": "TRAJECTORY",
+    "score": 82,
+    "tags": [
+      "word"
+    ],
+    "stem": "trajectory"
+  },
+  {
+    "entry": "ASTRONOMERS",
+    "display": "ASTRONOMERS",
+    "score": 87,
+    "tags": [
+      "word"
+    ],
+    "stem": "astronomers"
+  },
+  {
+    "entry": "EXPLORATION",
+    "display": "EXPLORATION",
+    "score": 81,
+    "tags": [
+      "word"
+    ],
+    "stem": "exploration"
+  },
+  {
+    "entry": "GRAVITATION",
+    "display": "GRAVITATION",
+    "score": 80,
+    "tags": [
+      "word"
+    ],
+    "stem": "gravitation"
+  },
+  {
+    "entry": "HELIOSPHERE",
+    "display": "HELIOSPHERE",
+    "score": 86,
+    "tags": [
+      "word"
+    ],
+    "stem": "heliosphere"
+  },
+  {
+    "entry": "MAGNETOSPHE",
+    "display": "MAGNETOSPHE",
+    "score": 83,
+    "tags": [
+      "word"
+    ],
+    "stem": "magnetosphe"
+  },
+  {
+    "entry": "OBSERVATORY",
+    "display": "OBSERVATORY",
+    "score": 78,
+    "tags": [
+      "word"
+    ],
+    "stem": "observatory"
+  },
+  {
+    "entry": "PHOTOSPHERE",
+    "display": "PHOTOSPHERE",
+    "score": 85,
+    "tags": [
+      "word"
+    ],
+    "stem": "photosphere"
+  },
+  {
+    "entry": "PLANETARIUM",
+    "display": "PLANETARIUM",
+    "score": 79,
+    "tags": [
+      "word"
+    ],
+    "stem": "planetarium"
+  },
+  {
+    "entry": "SPACEFLIGHT",
+    "display": "SPACEFLIGHT",
+    "score": 82,
+    "tags": [
+      "word"
+    ],
+    "stem": "spaceflight"
+  },
+  {
+    "entry": "SPECTROGRAM",
+    "display": "SPECTROGRAM",
+    "score": 84,
+    "tags": [
+      "word"
+    ],
+    "stem": "spectrogram"
+  }
+]
