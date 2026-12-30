@@ -215,12 +215,35 @@ def solve_grid(
             cross_log_tables.append((cr.my_pos, counts))
 
         scored: list[tuple[float, int]] = []
-        m = dom
-        while m:
-            lsb = m & -m
-            idx = lsb.bit_length() - 1
-            m ^= lsb
+        max_eval = 128
+        n_total = len(entries)
+        dom_size = dom.bit_count()
 
+        if dom_size <= max_eval:
+            candidate_indices: list[int] = []
+            m = dom
+            while m:
+                lsb = m & -m
+                candidate_indices.append(lsb.bit_length() - 1)
+                m ^= lsb
+        else:
+            # Sample up to max_eval set bits starting from a seeded random offset
+            # so large same-score domains explore the full A-Z alphabet, not just 'A' words.
+            offset = rng.randrange(n_total)
+            candidate_indices = []
+            hi = dom >> offset
+            while hi and len(candidate_indices) < max_eval:
+                lsb = hi & -hi
+                candidate_indices.append(offset + lsb.bit_length() - 1)
+                hi ^= lsb
+            if len(candidate_indices) < max_eval:
+                lo = dom & ((1 << offset) - 1)
+                while lo and len(candidate_indices) < max_eval:
+                    lsb = lo & -lo
+                    candidate_indices.append(lsb.bit_length() - 1)
+                    lo ^= lsb
+
+        for idx in candidate_indices:
             e: WordEntry = entries[idx]
             word = e.entry
             lcv = 0.0
