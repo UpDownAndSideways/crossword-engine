@@ -503,3 +503,90 @@ def run_preflight(
         initial_domains=domains,
         preflight_ms=preflight_ms,
     )
+
+
+def generate_symmetric_mask(
+    size: int = 11,
+    *,
+    target_white_pct: float = 0.78,
+    min_slot_length: int = 3,
+    require_all_checked: bool = True,
+    min_long_slots: int = 0,
+    long_slot_threshold: int = 8,
+    seed: int = 42,
+    max_restarts: int = 50,
+) -> tuple[str, ...]:
+    """Generate a valid 180-degree rotationally symmetric crossword mask.
+
+    Guarantees rectangular shape, 180-degree symmetry, single connected white component,
+    zero stubs shorter than `min_slot_length`, and (when `require_all_checked=True`)
+    no unchecked white cells.
+    """
+    import random
+
+    if size < min_slot_length:
+        raise ValueError(f"size={size} must be >= min_slot_length={min_slot_length}")
+
+    rng = random.Random(seed)
+    total_cells = size * size
+    target_blacks = max(0, int(round(total_cells * (1.0 - target_white_pct))))
+
+    # Candidate pairs in the upper-left half (including center if odd)
+    pairs: list[tuple[tuple[int, int], tuple[int, int]]] = []
+    seen_cells: set[tuple[int, int]] = set()
+    for r in range(size):
+        for c in range(size):
+            if (r, c) in seen_cells:
+                continue
+            sym = (size - 1 - r, size - 1 - c)
+            seen_cells.add((r, c))
+            seen_cells.add(sym)
+            pairs.append(((r, c), sym))
+
+    def _is_valid(board: list[list[str]]) -> GridSpec | None:
+        rows = ["".join(r) for r in board]
+        try:
+            return parse_and_validate_grid(
+                rows,
+                min_slot_length=min_slot_length,
+                require_all_checked=require_all_checked,
+            )
+        except PreFlightError:
+            return None
+
+    for _ in range(max_restarts):
+        board = [["."] * size for _ in range(size)]
+        blacks = 0
+        shuffled = list(pairs)
+        rng.shuffle(shuffled)
+
+        for (r1, c1), (r2, c2) in shuffled:
+            if blacks >= target_blacks:
+                break
+            delta = 1 if (r1, c1) == (r2, c2) else 2
+            if blacks + delta > target_blacks + 1:
+                continue
+
+            board[r1][c1] = "#"
+            board[r2][c2] = "#"
+            spec = _is_valid(board)
+            if spec is not None:
+                if min_long_slots > 0:
+                    long_cnt = sum(1 for s in spec.slots if s.length >= long_slot_threshold)
+                    if long_cnt < min_long_slots:
+                        board[r1][c1] = "."
+                        board[r2][c2] = "."
+                        continue
+                blacks += delta
+            else:
+                board[r1][c1] = "."
+                board[r2][c2] = "."
+
+        spec = _is_valid(board)
+        if spec is not None:
+            if min_long_slots == 0 or sum(1 for s in spec.slots if s.length >= long_slot_threshold) >= min_long_slots:
+                return spec.rows
+
+    # Fallback: all-open grid (always valid when size >= min_slot_length)
+    return tuple("." * size for _ in range(size))
+
