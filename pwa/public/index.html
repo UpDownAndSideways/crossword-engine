@@ -1,0 +1,1146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="Crossword" />
+<meta name="theme-color" content="#0d1017" />
+<link rel="manifest" href="/manifest.json" />
+<link rel="apple-touch-icon" href="/icon-192.png" />
+<title>Crossword Studio</title>
+<style>
+  :root {
+    --bg: #0d1017;
+    --surface: #151a24;
+    --surface-2: #1f2636;
+    --border: #2a3347;
+    --text: #eef2fa;
+    --muted: #8e9cb8;
+    --accent: #60a5fa;
+    --accent-soft: rgba(96, 165, 250, 0.2);
+    --cell-active: rgba(96, 165, 250, 0.44);
+    --theme-hl: rgba(167, 139, 250, 0.24);
+    --theme-text: #c4b5fd;
+    --ok: #34d399;
+    --warn: #fbbf24;
+    --err: #f87171;
+    --safe-top: env(safe-area-inset-top, 0px);
+    --safe-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0; padding: 0; height: 100%;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Inter, sans-serif;
+    background: var(--bg); color: var(--text);
+    overscroll-behavior: none;
+  }
+  .app-shell {
+    display: flex; flex-direction: column;
+    height: 100dvh; max-width: 680px; margin: 0 auto;
+    background: var(--bg);
+  }
+
+  /* Native Top App Bar */
+  .app-header {
+    padding: calc(10px + var(--safe-top)) 14px 10px;
+    background: rgba(21, 26, 36, 0.92);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    flex-shrink: 0;
+  }
+  .app-title {
+    display: flex; align-items: center; gap: 8px;
+  }
+  .app-title h1 { margin: 0; font-size: 1.05rem; font-weight: 700; letter-spacing: -0.02em; }
+  .header-actions { display: flex; align-items: center; gap: 7px; }
+  .btn-pill {
+    border: none; border-radius: 999px;
+    padding: 7px 14px; font-size: 0.82rem; font-weight: 700; cursor: pointer;
+    touch-action: manipulation;
+  }
+  .btn-pill.primary { background: var(--accent); color: #071020; }
+  .btn-pill.primary:disabled { opacity: 0.5; }
+  .btn-pill.danger { background: rgba(248,113,113,0.18); color: var(--err); border: 1px solid rgba(248,113,113,0.45); }
+  .btn-pill.danger:disabled { display: none; }
+
+  /* Scrollable Tab Views */
+  .views {
+    flex: 1; overflow-y: auto; -webkit-overflow-scrolling: touch;
+    padding: 12px 14px 18px;
+  }
+  .view { display: none; flex-direction: column; gap: 12px; }
+  .view.active { display: flex; }
+
+  /* Segmented Control */
+  .seg-row {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  }
+  .segmented {
+    display: inline-flex; background: var(--surface);
+    border: 1px solid var(--border); border-radius: 10px; padding: 3px;
+  }
+  .seg-btn {
+    background: transparent; color: var(--muted); border: none;
+    border-radius: 7px; padding: 6px 14px; font-size: 0.8rem; font-weight: 600; cursor: pointer;
+  }
+  .seg-btn.active { background: var(--surface-2); color: var(--text); }
+
+  /* Multi-PV Horizontal Strip */
+  .pv-strip {
+    display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px;
+    -webkit-overflow-scrolling: touch;
+  }
+  .pv-pill {
+    flex-shrink: 0; background: var(--surface); color: var(--muted);
+    border: 1px solid var(--border); border-radius: 999px;
+    padding: 5px 11px; font-size: 0.76rem; font-weight: 600; cursor: pointer;
+  }
+  .pv-pill.active { background: var(--accent-soft); color: var(--accent); border-color: var(--accent); }
+
+  .status-bar {
+    font-size: 0.8rem; padding: 8px 12px; border-radius: 10px;
+    background: var(--surface); border: 1px solid var(--border); color: var(--muted);
+  }
+  .status-bar.ok { color: var(--ok); border-color: rgba(52,211,153,0.35); }
+  .status-bar.err { color: var(--err); border-color: rgba(248,113,113,0.35); }
+
+  /* Crossword Board */
+  .grid-wrap { display: flex; justify-content: center; }
+  .grid {
+    display: grid; gap: 2px; background: var(--border);
+    padding: 2px; border-radius: 10px; width: fit-content; user-select: none;
+  }
+  .cell {
+    position: relative; background: var(--surface);
+    display: flex; align-items: center; justify-content: center;
+    border-radius: 3px; cursor: pointer;
+  }
+  .cell.black { background: #06080d; cursor: default; }
+  .cell.word-hl { background: var(--accent-soft); }
+  .cell.theme-hl { background: var(--theme-hl); }
+  .cell.active { background: var(--cell-active); outline: 2px solid var(--accent); z-index: 1; }
+  .cell.correct input { color: var(--ok); }
+  .cell.wrong input { color: var(--err); }
+  .cell-num {
+    position: absolute; top: 1px; left: 2px;
+    font-size: 0.52rem; font-weight: 700; color: var(--muted); pointer-events: none;
+  }
+  .cell input {
+    width: 100%; height: 100%; border: none; background: transparent;
+    color: var(--text); text-align: center; font-weight: 700;
+    text-transform: uppercase; outline: none; caret-color: transparent;
+    padding: 4px 0 0 0; border-radius: 0;
+  }
+  .cell.theme-hl input { color: var(--theme-text); }
+
+  .play-bar {
+    display: flex; gap: 6px; justify-content: center; flex-wrap: wrap;
+  }
+  .play-bar button {
+    background: var(--surface-2); color: var(--text);
+    border: 1px solid var(--border); border-radius: 8px;
+    padding: 7px 12px; font-size: 0.78rem; font-weight: 600; cursor: pointer;
+  }
+
+  .metrics-strip {
+    display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px;
+    -webkit-overflow-scrolling: touch;
+  }
+  .metric {
+    flex-shrink: 0; background: var(--surface); border: 1px solid var(--border);
+    border-radius: 8px; padding: 6px 10px; font-size: 0.74rem;
+  }
+  .metric span { color: var(--muted); margin-right: 4px; }
+  .metric b { color: var(--text); font-family: ui-monospace, monospace; }
+
+  /* Word List Cards */
+  .card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 12px; padding: 12px 14px;
+    display: flex; flex-direction: column; gap: 10px;
+  }
+  .card h2 {
+    margin: 0; font-size: 0.78rem; text-transform: uppercase;
+    letter-spacing: 0.07em; color: var(--muted);
+  }
+  .word-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 6px;
+  }
+  .word-chip {
+    display: flex; align-items: center; justify-content: space-between;
+    background: var(--surface-2); border-radius: 7px;
+    padding: 6px 9px; font-size: 0.8rem; cursor: pointer;
+  }
+  .word-chip.active { background: var(--accent-soft); outline: 1px solid var(--accent); }
+  .word-chip strong { color: var(--accent); margin-right: 5px; font-family: ui-monospace, monospace; }
+  .tag-pill {
+    font-size: 0.66rem; padding: 1px 6px; border-radius: 999px;
+    background: rgba(255,255,255,0.06); color: var(--muted); font-weight: 600;
+  }
+  .tag-pill.theme { background: var(--theme-hl); color: var(--theme-text); }
+
+  /* Form Controls (Settings & Theme Tabs) */
+  .field { display: flex; flex-direction: column; gap: 6px; }
+  .field label {
+    font-size: 0.76rem; font-weight: 600; color: var(--muted);
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .field label b { color: var(--text); }
+  select, input[type="number"], input[type="text"], textarea {
+    background: var(--surface-2); color: var(--text);
+    border: 1px solid var(--border); border-radius: 9px;
+    padding: 10px 12px; font-size: 0.9rem; font-family: inherit; outline: none;
+    width: 100%;
+  }
+  textarea { min-height: 82px; resize: vertical; font-size: 0.85rem; }
+  input[type="range"] { width: 100%; accent-color: var(--accent); }
+  .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .presets { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+  .preset-btn {
+    background: var(--surface-2); color: var(--muted);
+    border: 1px solid var(--border); border-radius: 8px;
+    padding: 9px 4px; font-size: 0.78rem; font-weight: 700; cursor: pointer;
+  }
+  .preset-btn.active { background: var(--accent-soft); color: var(--accent); border-color: var(--accent); }
+  .toggle-row {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 6px 0; font-size: 0.88rem;
+  }
+  .toggle-row input[type="checkbox"] { width: 20px; height: 20px; accent-color: var(--accent); }
+
+  .live-log {
+    background: #090b10; border: 1px solid var(--border);
+    border-radius: 10px; padding: 12px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.76rem; line-height: 1.55; color: var(--muted);
+    min-height: 300px; max-height: 68dvh; overflow-y: auto; white-space: pre-wrap;
+  }
+  .live-log .log-ok { color: var(--ok); }
+  .live-log .log-warn { color: var(--warn); }
+  .live-log .log-err { color: var(--err); }
+  .live-log .log-info { color: var(--accent); }
+
+  /* Native Bottom Tab Bar */
+  .tab-bar {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    background: rgba(21, 26, 36, 0.96);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-top: 1px solid var(--border);
+    padding: 6px 4px calc(6px + var(--safe-bottom));
+    flex-shrink: 0;
+  }
+  .tab-item {
+    background: transparent; border: none; color: var(--muted);
+    display: flex; flex-direction: column; align-items: center; gap: 3px;
+    padding: 4px 0; font-size: 0.68rem; font-weight: 600; cursor: pointer;
+    touch-action: manipulation;
+  }
+  .tab-item svg { width: 21px; height: 21px; stroke: currentColor; fill: none; stroke-width: 1.9; }
+  .tab-item.active { color: var(--accent); }
+</style>
+</head>
+<body>
+<div class="app-shell">
+  <header class="app-header">
+    <div class="app-title">
+      <h1>Crossword Studio</h1>
+    </div>
+    <div class="header-actions">
+      <button class="btn-pill danger" id="btnStop" disabled>Stop</button>
+      <button class="btn-pill primary" id="btnGenerate">Generate</button>
+    </div>
+  </header>
+
+  <main class="views">
+    <!-- TAB 1: PUZZLE -->
+    <section class="view active" id="view-puzzle">
+      <div class="seg-row">
+        <div class="segmented">
+          <button class="seg-btn active" data-mode="inspect">Inspect</button>
+          <button class="seg-btn" data-mode="play">Play</button>
+        </div>
+        <div style="display:flex;gap:6px;">
+          <button class="pv-pill" id="btnCopyGrid">Copy</button>
+          <button class="pv-pill" id="btnExportJson">JSON</button>
+        </div>
+      </div>
+
+      <div class="pv-strip" id="pvBar"></div>
+      <div class="status-bar" id="statusBanner">Loading 57,641-word dictionary...</div>
+
+      <div class="grid-wrap"><div class="grid" id="grid"></div></div>
+
+      <div class="play-bar" id="playControls" style="display:none;">
+        <button id="btnCheck">Check</button>
+        <button id="btnRevealCell">Hint</button>
+        <button id="btnRevealWord">Reveal Word</button>
+        <button id="btnClear">Clear</button>
+      </div>
+
+      <div class="metrics-strip" id="metricsBar"></div>
+
+      <div class="card">
+        <h2 id="acrossHeader">Across</h2>
+        <div class="word-grid" id="acrossList"></div>
+      </div>
+      <div class="card">
+        <h2 id="downHeader">Down</h2>
+        <div class="word-grid" id="downList"></div>
+      </div>
+    </section>
+
+    <!-- TAB 2: SETTINGS -->
+    <section class="view" id="view-settings">
+      <div class="card">
+        <h2>Grid &amp; Effort</h2>
+        <div class="field">
+          <label>Grid Layout</label>
+          <select id="gridMode">
+            <option value="5x5" selected>5×5 Open Mini</option>
+            <option value="7x7">7×7 Symmetric</option>
+            <option value="9x9_gen">9×9 Generated Symmetric</option>
+            <option value="11x11">11×11 Dense Symmetric</option>
+          </select>
+        </div>
+        <div class="field" id="densityWrap" style="display:none;">
+          <label>White Density <b id="densityVal">78%</b></label>
+          <input type="range" id="densitySlider" min="72" max="88" value="78" />
+        </div>
+        <div class="field">
+          <label>Effort Preset</label>
+          <div class="presets">
+            <button class="preset-btn" data-preset="bullet">Bullet</button>
+            <button class="preset-btn active" data-preset="rapid">Rapid</button>
+            <button class="preset-btn" data-preset="classical">Classical</button>
+            <button class="preset-btn" data-preset="infinite">Infinite</button>
+          </div>
+        </div>
+        <div class="row-2">
+          <div class="field">
+            <label>Seed</label>
+            <div style="display:flex;gap:6px;">
+              <input type="number" id="seedInput" value="42" />
+              <button class="preset-btn" id="btnRandSeed" style="padding:0 12px;">🎲</button>
+            </div>
+          </div>
+          <div class="field">
+            <label>Multi-PV Top-K</label>
+            <input type="number" id="multiPvInput" value="5" min="1" max="10" />
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Solver Rules</h2>
+        <div class="row-2">
+          <div class="field">
+            <label>Max Word Len</label>
+            <select id="maxLenSelect">
+              <option value="7" selected>≤ 7 letters</option>
+              <option value="6">≤ 6 letters</option>
+              <option value="5">≤ 5 letters</option>
+              <option value="11">Any (≤ 11)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Min Word Score <b id="minScoreVal">60</b></label>
+            <input type="range" id="minScoreSlider" min="50" max="72" value="60" />
+          </div>
+        </div>
+        <div class="toggle-row">
+          <span>Dynamic # Segmentation</span>
+          <input type="checkbox" id="chkDynamicBlack" checked />
+        </div>
+        <div class="toggle-row">
+          <span>Allow Acronyms</span>
+          <input type="checkbox" id="chkAcronyms" />
+        </div>
+        <div class="toggle-row">
+          <span>Auto-Relax Fallback</span>
+          <input type="checkbox" id="chkAutoRelax" checked />
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: THEME -->
+    <section class="view" id="view-theme">
+      <div class="card">
+        <h2>Theme Configuration</h2>
+        <div class="field">
+          <label>Theme Pack</label>
+          <select id="themePack">
+            <option value="space" selected>Space &amp; Astronomy</option>
+            <option value="ocean">Ocean &amp; Marine</option>
+            <option value="tech">Tech &amp; Computing</option>
+            <option value="food">Food &amp; Coffee</option>
+            <option value="nature">Nature &amp; Outdoors</option>
+            <option value="custom">Custom</option>
+          </select>
+        </div>
+        <div class="row-2">
+          <div class="field">
+            <label>Pin Required Word</label>
+            <input type="text" id="pinnedSeedInput" placeholder="e.g. SOLAR" style="text-transform:uppercase;" />
+          </div>
+          <div class="field">
+            <label>Min Theme Hits</label>
+            <input type="number" id="minThemeInput" value="1" min="0" max="10" />
+          </div>
+        </div>
+        <div class="field">
+          <label>Theme Score Boost <b id="boostVal">+35</b></label>
+          <input type="range" id="boostSlider" min="5" max="60" value="35" />
+        </div>
+        <div class="field">
+          <label>Theme Bonus Words (comma-separated)</label>
+          <textarea id="themeWords">STAR, COMET, ORBIT, SOLAR, LUNAR, PLANET, GALAXY, COSMOS, NEBULA, METEOR, MARS, MOON, NOVA, QUASAR, PULSAR, SUN, SKY, VENUS, SATURN, EARTH</textarea>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: LOG -->
+    <section class="view" id="view-log">
+      <div class="card">
+        <h2>Live Solver Log</h2>
+        <div class="live-log" id="liveLog"></div>
+      </div>
+    </section>
+  </main>
+
+  <nav class="tab-bar">
+    <button class="tab-item active" data-tab="puzzle">
+      <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+      <span>Puzzle</span>
+    </button>
+    <button class="tab-item" data-tab="settings">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h.01a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+      <span>Settings</span>
+    </button>
+    <button class="tab-item" data-tab="theme">
+      <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+      <span>Theme</span>
+    </button>
+    <button class="tab-item" data-tab="log">
+      <svg viewBox="0 0 24 24"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+      <span>Log</span>
+    </button>
+  </nav>
+</div>
+
+<script>
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("/sw.js").catch(() => {});
+}
+
+let COMPACT_DICT = null;
+
+const PRESET_MASKS = {
+  "5x5": [".....",".....",".....",".....","....."],
+  "7x7": ["....###",".......",".......","...#...",".......",".......","###...."],
+  "11x11": [
+    "...#.......","...#.......","...........","###....#...","##...#.....",
+    "##...#...##",".....#...##","...#....###","...........",".......#...",".......#..."
+  ]
+};
+
+const EFFORT_PRESETS = {
+  bullet:    { timeMs: 600,      attempts: 6,        maxBacktracks: 2500,  infinite: false },
+  rapid:     { timeMs: 2500,     attempts: 18,       maxBacktracks: 6000,  infinite: false },
+  classical: { timeMs: 8000,     attempts: 40,       maxBacktracks: 12000, infinite: false },
+  infinite:  { timeMs: Infinity, attempts: Infinity, maxBacktracks: 12000, infinite: true }
+};
+
+const THEME_PACKS = {
+  space: "STAR, COMET, ORBIT, SOLAR, LUNAR, PLANET, GALAXY, COSMOS, NEBULA, METEOR, MARS, MOON, NOVA, QUASAR, PULSAR, SUN, SKY, VENUS, SATURN, EARTH",
+  ocean: "OCEAN, WAVE, TIDE, CORAL, REEF, SHARK, WHALE, KELP, SEAL, SHELL, SURF, DEEP, SEA, SHIP, SAIL, PORT, DOCK, COVE, BAY, SAND",
+  tech: "CODE, DATA, NODE, BYTE, CHIP, CLOUD, LOGIC, PIXEL, CACHE, STACK, QUEUE, LINUX, CYBER, ROBOT, LASER, RADIO, RADAR, SERVER, TOKEN, SCRIPT",
+  food: "LATTE, MOCHA, ROAST, BEAN, BREW, CREAM, SUGAR, BREAD, PASTA, SALSA, SPICE, HERB, BASIL, THYME, MANGO, PEACH, BERRY, OLIVE, HONEY, TOAST",
+  nature: "FOREST, RIVER, TRAIL, RIDGE, PEAK, CLIFF, CEDAR, PINE, MAPLE, BIRCH, FERN, MOSS, BLOOM, PETAL, CREEK, VALLEY, MEADOW, SUMMIT, CLOUD, RAIN"
+};
+
+function makeRng(seed) {
+  let a = seed >>> 0;
+  return function() {
+    a |= 0; a = (a + 0x6D2B79F5) | 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+function bitCount(n) { let c = 0, x = n; while (x > 0n) { x &= x - 1n; c++; } return c; }
+function ctzBigInt(n) { return (n & -n).toString(2).length - 1; }
+const yieldToBrowser = () => new Promise(r => setTimeout(r, 0));
+
+function buildWordIndex({ minScore, allowAcronyms, themeWords, themeBoost }) {
+  const themeSet = new Set(themeWords.map(w => w.replace(/[^A-Za-z]/g, "").toUpperCase()).filter(w => w.length >= 3 && w.length <= 11));
+  const byLen = {}, allMask = {}, posLetterMask = {};
+  for (let L = 3; L <= 11; L++) {
+    const raw = (COMPACT_DICT[String(L)] || "").split(" ");
+    const map = new Map();
+    for (const token of raw) {
+      if (!token) continue;
+      const [w, scStr, t] = token.split(":");
+      const isAcr = t === "a";
+      if (isAcr && !allowAcronyms) continue;
+      let score = parseInt(scStr, 10);
+      const isTheme = themeSet.has(w);
+      if (isTheme) score += themeBoost;
+      if (score < minScore && !isTheme) continue;
+      map.set(w, { entry: w, score, isAcr, isTheme, themeBoost: isTheme ? themeBoost : 0 });
+    }
+    for (const tw of themeSet) {
+      if (tw.length === L && !map.has(tw)) {
+        map.set(tw, { entry: tw, score: minScore + themeBoost, isAcr: false, isTheme: true, themeBoost });
+      }
+    }
+    const list = Array.from(map.values()).sort((a, b) => b.score - a.score || a.entry.localeCompare(b.entry));
+    byLen[L] = list;
+    allMask[L] = (1n << BigInt(list.length)) - 1n;
+    const pm = Array.from({ length: L }, () => Array(26).fill(0n));
+    let bit = 1n;
+    for (let i = 0; i < list.length; i++) {
+      const w = list[i].entry;
+      for (let p = 0; p < L; p++) pm[p][w.charCodeAt(p) - 65] |= bit;
+      bit <<= 1n;
+    }
+    posLetterMask[L] = pm;
+  }
+  return { byLen, allMask, posLetterMask };
+}
+
+function parseGrid(rows) {
+  const H = rows.length, W = rows[0].length, whites = [];
+  for (let r = 0; r < H; r++) for (let c = 0; c < W; c++) if (rows[r][c] !== "#") whites.push([r, c]);
+  if (!whites.length) return null;
+  const vis = new Set([`${whites[0][0]},${whites[0][1]}`]), q = [whites[0]];
+  while (q.length) {
+    const [r, c] = q.shift();
+    for (const [dr, dc] of [[-1,0],[1,0],[0,-1],[0,1]]) {
+      const nr = r + dr, nc = c + dc, k = `${nr},${nc}`;
+      if (nr >= 0 && nr < H && nc >= 0 && nc < W && rows[nr][nc] !== "#" && !vis.has(k)) { vis.add(k); q.push([nr, nc]); }
+    }
+  }
+  if (vis.size !== whites.length) return null;
+  const acrossMap = new Map(), downMap = new Map(), aCells = new Set(), dCells = new Set();
+  for (let r = 0; r < H; r++) {
+    let c = 0;
+    while (c < W) {
+      if (rows[r][c] === "#") { c++; continue; }
+      const sc = c, run = [];
+      while (c < W && rows[r][c] !== "#") { run.push([r, c]); c++; }
+      if (run.length < 3) return null;
+      acrossMap.set(`${r},${sc}`, run);
+      run.forEach(([rr, cc]) => aCells.add(`${rr},${cc}`));
+    }
+  }
+  for (let c = 0; c < W; c++) {
+    let r = 0;
+    while (r < H) {
+      if (rows[r][c] === "#") { r++; continue; }
+      const sr = r, run = [];
+      while (r < H && rows[r][c] !== "#") { run.push([r, c]); r++; }
+      if (run.length < 3) return null;
+      downMap.set(`${sr},${c}`, run);
+      run.forEach(([rr, cc]) => dCells.add(`${rr},${cc}`));
+    }
+  }
+  if (aCells.size !== whites.length || dCells.size !== whites.length) return null;
+  const slots = []; let num = 1;
+  for (let r = 0; r < H; r++) for (let c = 0; c < W; c++) {
+    const k = `${r},${c}`, hasA = acrossMap.has(k), hasD = downMap.has(k);
+    if (!hasA && !hasD) continue;
+    if (hasA) slots.push({ id: `${num}A`, num, dir: "A", row: r, col: c, len: acrossMap.get(k).length, cells: acrossMap.get(k) });
+    if (hasD) slots.push({ id: `${num}D`, num, dir: "D", row: r, col: c, len: downMap.get(k).length, cells: downMap.get(k) });
+    num++;
+  }
+  const byId = Object.fromEntries(slots.map(s => [s.id, s]));
+  const cellMem = new Map();
+  for (const s of slots) s.cells.forEach(([r, c], p) => {
+    const k = `${r},${c}`; if (!cellMem.has(k)) cellMem.set(k, []); cellMem.get(k).push([s.id, p]);
+  });
+  const crossings = Object.fromEntries(slots.map(s => [s.id, []]));
+  for (const mem of cellMem.values()) if (mem.length === 2) {
+    const [[id1, p1], [id2, p2]] = mem;
+    crossings[id1].push({ myPos: p1, otherId: id2, otherPos: p2 });
+    crossings[id2].push({ myPos: p2, otherId: id1, otherPos: p1 });
+  }
+  return { rows, H, W, slots, byId, crossings };
+}
+
+function generateSymmetricMask(size, whitePct, seed) {
+  const rng = makeRng(seed), targetBlacks = Math.max(0, Math.round(size * size * (1 - whitePct)));
+  const pairs = [], seen = new Set();
+  for (let r = 0; r < size; r++) for (let c = 0; c < size; c++) {
+    const k = `${r},${c}`; if (seen.has(k)) continue;
+    const sr = size - 1 - r, sc = size - 1 - c;
+    seen.add(k); seen.add(`${sr},${sc}`); pairs.push([[r, c], [sr, sc]]);
+  }
+  const board = Array.from({ length: size }, () => Array(size).fill("."));
+  for (let i = pairs.length - 1; i > 0; i--) { const j = Math.floor(rng() * (i + 1)); [pairs[i], pairs[j]] = [pairs[j], pairs[i]]; }
+  let blacks = 0;
+  for (const [[r1, c1], [r2, c2]] of pairs) {
+    if (blacks >= targetBlacks) break;
+    const d = (r1 === r2 && c1 === c2) ? 1 : 2;
+    if (blacks + d > targetBlacks + 1) continue;
+    board[r1][c1] = "#"; board[r2][c2] = "#";
+    if (parseGrid(board.map(r => r.join("")))) blacks += d;
+    else { board[r1][c1] = "."; board[r2][c2] = "."; }
+  }
+  return board.map(r => r.join(""));
+}
+
+function proactivelySegmentGrid(grid, maxLen) {
+  let added = 0; if (maxLen >= 11) return { grid, added };
+  let changed = true;
+  while (changed) {
+    changed = false;
+    const longSlots = grid.slots.filter(s => s.len > maxLen).sort((a, b) => b.len - a.len);
+    for (const ls of longSlots) {
+      const H = grid.H, W = grid.W, mid = ls.cells[Math.floor(ls.cells.length / 2)];
+      const cands = [...ls.cells].sort((a, b) => (Math.abs(a[0]-mid[0])+Math.abs(a[1]-mid[1])) - (Math.abs(b[0]-mid[0])+Math.abs(b[1]-mid[1])));
+      for (const [r, c] of cands) {
+        const sr = H - 1 - r, sc = W - 1 - c;
+        if (grid.rows[r][c] === "#" || grid.rows[sr][sc] === "#") continue;
+        const board = grid.rows.map(row => row.split(""));
+        board[r][c] = "#"; board[sr][sc] = "#";
+        const parsed = parseGrid(board.map(row => row.join("")));
+        if (parsed) { grid = parsed; added += (r === sr && c === sc) ? 1 : 2; changed = true; break; }
+      }
+      if (changed) break;
+    }
+  }
+  return { grid, added };
+}
+
+function tryPlaceDynamicBlack(curGrid, bottleneckSid, protectedCells) {
+  const slot = curGrid.byId[bottleneckSid]; if (!slot) return null;
+  const H = curGrid.H, W = curGrid.W, mid = slot.cells[Math.floor(slot.cells.length / 2)];
+  const cands = [...slot.cells].sort((a, b) => (Math.abs(a[0]-mid[0])+Math.abs(a[1]-mid[1])) - (Math.abs(b[0]-mid[0])+Math.abs(b[1]-mid[1])));
+  for (const [r, c] of cands) {
+    const sr = H - 1 - r, sc = W - 1 - c;
+    if (protectedCells && (protectedCells.has(`${r},${c}`) || protectedCells.has(`${sr},${sc}`))) continue;
+    if (curGrid.rows[r][c] === "#" || curGrid.rows[sr][sc] === "#") continue;
+    const board = curGrid.rows.map(row => row.split(""));
+    board[r][c] = "#"; board[sr][sc] = "#";
+    const parsed = parseGrid(board.map(row => row.join("")));
+    if (parsed) return { grid: parsed, added: (r === sr && c === sc) ? 1 : 2 };
+  }
+  return null;
+}
+
+async function solveOnceAsync(grid, index, seed, maxBacktracks, deadlineMs, shouldStop, onProgress, opts = {}) {
+  const t0 = performance.now(), rng = makeRng(seed);
+  const dynamicBlack = !!opts.dynamicBlack;
+  const pinnedWord = (opts.pinnedWord || "").replace(/[^A-Za-z]/g, "").toUpperCase();
+  let curGrid = grid, slots = curGrid.slots, byId = curGrid.byId, crossings = curGrid.crossings;
+  const slotsByLen = {}, tieOrder = {}, slotWeight = {};
+  let dynamicBlacksAdded = opts.preAddedBlacks || 0;
+
+  function syncGridStructures() {
+    slots = curGrid.slots; byId = curGrid.byId; crossings = curGrid.crossings;
+    for (const k in slotsByLen) delete slotsByLen[k];
+    for (const s of slots) {
+      (slotsByLen[s.len] ||= []).push(s.id);
+      if (tieOrder[s.id] === undefined) tieOrder[s.id] = rng();
+      if (slotWeight[s.id] === undefined) slotWeight[s.id] = 1.0;
+    }
+  }
+  syncGridStructures();
+
+  const domains = {}, assigned = {}, protectedCells = new Set();
+  let assignedCount = 0, backtracks = 0, nodesVisited = 0, reason = "exhausted", pinnedSlotId = null;
+
+  function undo(trail) { for (let i = trail.length - 1; i >= 0; i--) domains[trail[i][0]] = trail[i][1]; }
+
+  function propagate(startId, wordIdx, trail) {
+    const sLen = byId[startId].len, newDom = 1n << BigInt(wordIdx);
+    if (domains[startId] !== newDom) { trail.push([startId, domains[startId]]); domains[startId] = newDom; }
+    const clearMask = ~newDom, q = [startId], inQ = new Set([startId]);
+    for (const oid of slotsByLen[sLen]) {
+      if (oid === startId || assigned[oid] !== undefined) continue;
+      if ((domains[oid] & newDom) !== 0n) {
+        const nd = domains[oid] & clearMask;
+        if (nd === 0n) { slotWeight[oid] += 1.0; return false; }
+        trail.push([oid, domains[oid]]); domains[oid] = nd;
+        if (!inQ.has(oid)) { q.push(oid); inQ.add(oid); }
+      }
+    }
+    while (q.length) {
+      const sid = q.shift(); inQ.delete(sid);
+      const pmA = index.posLetterMask[byId[sid].len], domA = domains[sid];
+      for (const cr of crossings[sid]) {
+        const oid = cr.otherId, pmB = index.posLetterMask[byId[oid].len][cr.otherPos];
+        let u = 0n; const pmPos = pmA[cr.myPos];
+        for (let ch = 0; ch < 26; ch++) if ((domA & pmPos[ch]) !== 0n) u |= pmB[ch];
+        const nd = domains[oid] & u;
+        if (nd === 0n) { slotWeight[oid] += 1.0; return false; }
+        if (nd !== domains[oid]) {
+          trail.push([oid, domains[oid]]); domains[oid] = nd;
+          if (!inQ.has(oid)) { q.push(oid); inQ.add(oid); }
+        }
+      }
+    }
+    return true;
+  }
+
+  function initState() {
+    for (const k in domains) delete domains[k];
+    for (const k in assigned) delete assigned[k];
+    assignedCount = 0; pinnedSlotId = null; protectedCells.clear();
+    for (const s of slots) { const m = index.allMask[s.len] || 0n; if (m === 0n) return false; domains[s.id] = m; }
+    if (pinnedWord.length >= 3) {
+      const entries = index.byLen[pinnedWord.length] || [];
+      const wIdx = entries.findIndex(e => e.entry === pinnedWord);
+      const matching = slots.filter(s => s.len === pinnedWord.length);
+      if (wIdx >= 0 && matching.length > 0) {
+        const chosen = matching[Math.floor(rng() * matching.length)];
+        pinnedSlotId = chosen.id;
+        chosen.cells.forEach(([r, c]) => protectedCells.add(`${r},${c}`));
+        assigned[pinnedSlotId] = wIdx; assignedCount = 1;
+        if (!propagate(pinnedSlotId, wIdx, [])) return false;
+      }
+    }
+    return true;
+  }
+
+  function selectMRV() {
+    let bestId = null, bestRatio = Infinity, bestCross = -1, bestTie = Infinity;
+    for (const s of slots) {
+      if (assigned[s.id] !== undefined) continue;
+      const sz = bitCount(domains[s.id]); if (sz === 0) return s.id;
+      const ratio = sz / (slotWeight[s.id] || 1.0);
+      let uc = 0; for (const cr of crossings[s.id]) if (assigned[cr.otherId] === undefined) uc++;
+      if (ratio < bestRatio || (ratio === bestRatio && (uc > bestCross || (uc === bestCross && tieOrder[s.id] < bestTie)))) {
+        bestId = s.id; bestRatio = ratio; bestCross = uc; bestTie = tieOrder[s.id];
+      }
+    }
+    return bestId;
+  }
+
+  function orderCandidates(sid) {
+    const dom = domains[sid], entries = index.byLen[byId[sid].len], crossTables = [];
+    for (const cr of crossings[sid]) {
+      if (assigned[cr.otherId] !== undefined) continue;
+      const oDom = domains[cr.otherId], oPm = index.posLetterMask[byId[cr.otherId].len][cr.otherPos];
+      const tbl = new Float64Array(26);
+      for (let ch = 0; ch < 26; ch++) { const c = bitCount(oDom & oPm[ch]); tbl[ch] = c > 0 ? Math.log(c + 1) : -1e9; }
+      crossTables.push([cr.myPos, tbl]);
+    }
+    const maxEval = 128, domSize = bitCount(dom), indices = [];
+    if (domSize <= maxEval) {
+      let m = dom; while (m > 0n) { indices.push(ctzBigInt(m)); m &= m - 1n; }
+    } else {
+      let mTop = dom;
+      while (mTop > 0n && indices.length < 24) {
+        const idx = ctzBigInt(mTop); if (!entries[idx].isTheme) break;
+        indices.push(idx); mTop &= mTop - 1n;
+      }
+      const seenIdx = new Set(indices), offset = Math.floor(rng() * entries.length);
+      let hi = dom >> BigInt(offset);
+      while (hi > 0n && indices.length < maxEval) {
+        const idx = offset + ctzBigInt(hi); if (!seenIdx.has(idx)) { indices.push(idx); seenIdx.add(idx); } hi &= hi - 1n;
+      }
+      if (indices.length < maxEval) {
+        let lo = dom & ((1n << BigInt(offset)) - 1n);
+        while (lo > 0n && indices.length < maxEval) {
+          const idx = ctzBigInt(lo); if (!seenIdx.has(idx)) { indices.push(idx); seenIdx.add(idx); } lo &= lo - 1n;
+        }
+      }
+    }
+    const scored = [];
+    for (const idx of indices) {
+      const e = entries[idx]; let lcv = 0, minCross = 1e9, dead = false;
+      for (const [pos, tbl] of crossTables) {
+        const v = tbl[e.entry.charCodeAt(pos) - 65]; if (v < -1e8) { dead = true; break; }
+        lcv += v; if (v < minCross) minCross = v;
+      }
+      if (dead) continue;
+      const bn = crossTables.length ? 6.0 * minCross : 0;
+      scored.push([e.score + e.themeBoost + 3.0 * lcv + bn + rng() * 5.0, idx]);
+    }
+    scored.sort((a, b) => b[0] - a[0]);
+    return scored.map(x => x[1]);
+  }
+
+  let solved = false, lastYield = performance.now(), restartBudget = dynamicBlack ? 40 : 250;
+  while (!solved) {
+    if (!initState()) { reason = "empty_domain"; break; }
+    const restartLimit = Math.min(maxBacktracks, backtracks + restartBudget);
+    const firstSid = selectMRV();
+    if (!firstSid) { solved = true; reason = "solved"; break; }
+    if (domains[firstSid] === 0n) { reason = "empty_domain"; break; }
+    const stack = [{ sid: firstSid, cands: orderCandidates(firstSid), candIdx: 0, activeTrail: null }];
+    let hitRestart = false;
+
+    while (stack.length > 0) {
+      const now = performance.now();
+      if (shouldStop && shouldStop()) { reason = "stopped"; break; }
+      if (now >= deadlineMs) { reason = "timeout"; break; }
+      if (now - lastYield >= 25) {
+        if (onProgress) onProgress({ nodesVisited, backtracks, filled: assignedCount, total: slots.length });
+        await yieldToBrowser(); lastYield = performance.now();
+        if (shouldStop && shouldStop()) { reason = "stopped"; break; }
+      }
+      const frame = stack[stack.length - 1];
+      if (frame.activeTrail !== null) {
+        delete assigned[frame.sid]; assignedCount--; undo(frame.activeTrail); frame.activeTrail = null;
+        backtracks++;
+        if (backtracks >= maxBacktracks) { reason = "backtrack_limit"; break; }
+        if (backtracks >= restartLimit) { hitRestart = true; break; }
+      }
+      if (frame.candIdx >= frame.cands.length) { stack.pop(); continue; }
+      const wordIdx = frame.cands[frame.candIdx++]; nodesVisited++;
+      const trail = []; assigned[frame.sid] = wordIdx; assignedCount++;
+      if (propagate(frame.sid, wordIdx, trail)) {
+        if (assignedCount === slots.length) { solved = true; reason = "solved"; break; }
+        frame.activeTrail = trail;
+        const nextSid = selectMRV();
+        if (nextSid && domains[nextSid] !== 0n) stack.push({ sid: nextSid, cands: orderCandidates(nextSid), candIdx: 0, activeTrail: null });
+      } else {
+        delete assigned[frame.sid]; assignedCount--; undo(trail); backtracks++;
+        if (backtracks >= maxBacktracks) { reason = "backtrack_limit"; break; }
+        if (backtracks >= restartLimit) { hitRestart = true; break; }
+      }
+    }
+    if (solved || !hitRestart) break;
+    if (dynamicBlack) {
+      let worstSid = null, worstW = -1;
+      for (const s of slots) { if (s.id === pinnedSlotId) continue; if ((slotWeight[s.id] || 1) > worstW) { worstW = slotWeight[s.id] || 1; worstSid = s.id; } }
+      const sculpted = worstSid ? tryPlaceDynamicBlack(curGrid, worstSid, protectedCells) : null;
+      if (sculpted) { curGrid = sculpted.grid; dynamicBlacksAdded += sculpted.added; syncGridStructures(); }
+    }
+    restartBudget = Math.round(restartBudget * 1.6);
+  }
+
+  const ms = performance.now() - t0;
+  if (!solved) return { solved: false, reason, backtracks, nodesVisited, ms, grid: curGrid, dynamicBlacksAdded };
+  const chars = curGrid.rows.map(r => r.split("")), entries = [];
+  for (const s of slots) {
+    const we = index.byLen[s.len][assigned[s.id]];
+    s.cells.forEach(([r, c], p) => { chars[r][c] = we.entry[p]; });
+    entries.push({ slot_id: s.id, dir: s.dir, row: s.row, col: s.col, len: s.len, entry: we.entry, score: we.score, isTheme: we.isTheme, isAcr: we.isAcr });
+  }
+  return { solved: true, reason: "solved", seed, masterGrid: chars.map(r => r.join("")), entries, backtracks, nodesVisited, ms, grid: curGrid, dynamicBlacksAdded };
+}
+
+function evaluateGrid(masterGrid, entries) {
+  const scores = entries.map(e => e.score);
+  const mean = scores.reduce((a, b) => a + b, 0) / scores.length, min = Math.min(...scores);
+  const themeHits = entries.filter(e => e.isTheme).length, acrCount = entries.filter(e => e.isAcr).length;
+  const letters = new Set();
+  for (const row of masterGrid) for (const ch of row) if (ch >= "A" && ch <= "Z") letters.add(ch);
+  const variety = (letters.size / 26) * 100;
+  return {
+    total: Math.round((mean + 1.5 * min + 12.0 * themeHits + 0.4 * variety - 6.0 * acrCount) * 100) / 100,
+    mean: Math.round(mean * 10) / 10, min, themeHits, acrCount, variety: Math.round(variety * 10) / 10
+  };
+}
+
+function formatPermutations(grid, index) {
+  let log10Sum = 0;
+  for (const s of grid.slots) { const cnt = (index.byLen[s.len] || []).length; if (cnt === 0) return "0"; log10Sum += Math.log10(cnt); }
+  if (log10Sum < 9) return Math.round(Math.pow(10, log10Sum)).toLocaleString();
+  const exp = Math.floor(log10Sum), mantissa = Math.pow(10, log10Sum - exp).toFixed(2);
+  const sup = { "0":"⁰","1":"¹","2":"²","3":"³","4":"⁴","5":"⁵","6":"⁶","7":"⁷","8":"⁸","9":"⁹" };
+  return `${mantissa} × 10${String(exp).split("").map(ch => sup[ch] || ch).join("")}`;
+}
+
+// === Mobile UI Wiring ===
+const $ = id => document.getElementById(id);
+let currentPreset = "rapid", currentMode = "inspect", isRunning = false, stopRequested = false;
+let solutions = [], activeSolIdx = 0, activeGrid = null, activeRow = 0, activeCol = 0, activeDir = "A";
+let cellEls = [], inputEls = [];
+
+// Bottom Tab Bar
+document.querySelectorAll(".tab-item").forEach(btn => {
+  btn.addEventListener("click", () => {
+    const t = btn.dataset.tab;
+    document.querySelectorAll(".tab-item").forEach(b => b.classList.toggle("active", b.dataset.tab === t));
+    document.querySelectorAll(".view").forEach(v => v.classList.toggle("active", v.id === `view-${t}`));
+  });
+});
+
+$("gridMode").addEventListener("change", () => { $("densityWrap").style.display = $("gridMode").value === "9x9_gen" ? "flex" : "none"; });
+$("densitySlider").addEventListener("input", e => { $("densityVal").textContent = e.target.value + "%"; });
+$("minScoreSlider").addEventListener("input", e => { $("minScoreVal").textContent = e.target.value; });
+$("boostSlider").addEventListener("input", e => { $("boostVal").textContent = "+" + e.target.value; });
+$("btnRandSeed").addEventListener("click", () => { $("seedInput").value = Math.floor(Math.random() * 99999) + 1; });
+$("themePack").addEventListener("change", e => { if (THEME_PACKS[e.target.value]) $("themeWords").value = THEME_PACKS[e.target.value]; });
+$("themeWords").addEventListener("input", () => { $("themePack").value = "custom"; });
+
+document.querySelectorAll(".preset-btn[data-preset]").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".preset-btn[data-preset]").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active"); currentPreset = btn.dataset.preset;
+  });
+});
+
+document.querySelectorAll(".seg-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".seg-btn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active"); currentMode = btn.dataset.mode;
+    $("playControls").style.display = currentMode === "play" ? "flex" : "none";
+    if (solutions.length) renderSolution(activeSolIdx);
+  });
+});
+
+function appendLog(msg, cls = "") {
+  const el = $("liveLog"), line = document.createElement("div");
+  if (cls) line.className = cls;
+  line.textContent = msg; el.appendChild(line);
+  while (el.children.length > 200) el.removeChild(el.firstChild);
+  el.scrollTop = el.scrollHeight;
+}
+
+$("btnStop").addEventListener("click", () => {
+  if (!isRunning) return;
+  stopRequested = true; $("btnStop").disabled = true;
+  appendLog("Stop requested by user...", "log-warn");
+});
+
+async function runGeneration() {
+  if (isRunning || !COMPACT_DICT) return;
+  // Switch to Puzzle tab so user sees results immediately
+  document.querySelector('.tab-item[data-tab="puzzle"]').click();
+  isRunning = true; stopRequested = false;
+  $("btnGenerate").disabled = true; $("btnStop").disabled = false; $("btnGenerate").textContent = "Solving...";
+  $("liveLog").innerHTML = "";
+  $("statusBanner").textContent = "Running CSP / AC-3 search...";
+  $("statusBanner").className = "status-bar";
+
+  const mode = $("gridMode").value, baseSeed = parseInt($("seedInput").value, 10) || 42;
+  const multiPv = Math.max(1, Math.min(10, parseInt($("multiPvInput").value, 10) || 5));
+  const baseMinScore = parseInt($("minScoreSlider").value, 10);
+  const allowAcrBase = $("chkAcronyms").checked, autoRelax = $("chkAutoRelax").checked;
+  const dynamicBlack = $("chkDynamicBlack").checked, maxLen = parseInt($("maxLenSelect").value, 10) || 7;
+  const minThemeHits = Math.max(0, parseInt($("minThemeInput").value, 10) || 0);
+  const pinnedWord = ($("pinnedSeedInput").value || "").replace(/[^A-Za-z]/g, "").toUpperCase();
+  const themeWords = $("themeWords").value.split(/[\s,]+/).filter(Boolean);
+  if (pinnedWord.length >= 3 && !themeWords.some(w => w.toUpperCase() === pinnedWord)) themeWords.unshift(pinnedWord);
+  const themeBoost = parseInt($("boostSlider").value, 10);
+  const preset = EFFORT_PRESETS[currentPreset];
+
+  const maskRows = mode === "9x9_gen" ? generateSymmetricMask(9, parseInt($("densitySlider").value, 10) / 100, baseSeed) : PRESET_MASKS[mode];
+  let grid = parseGrid(maskRows), preAddedBlacks = 0;
+  if (dynamicBlack && maxLen < 11) { const seg = proactivelySegmentGrid(grid, maxLen); grid = seg.grid; preAddedBlacks = seg.added; }
+  activeGrid = grid;
+
+  const maxLevel = autoRelax ? 2 : 0;
+  let found = [], usedLevel = 0, totalAttempts = 0, totalNodesChecked = 0, permutationsStr = "0", bestEval = -Infinity;
+  const tAll = performance.now(), ts = () => `[${((performance.now() - tAll) / 1000).toFixed(2)}s]`;
+
+  appendLog(`${ts()} Starting ${currentPreset.toUpperCase()} on ${grid.H}×${grid.W} (${grid.slots.length} slots, minTheme=${minThemeHits})...`, "log-info");
+  await yieldToBrowser();
+
+  for (let lvl = 0; lvl <= maxLevel; lvl++) {
+    if (stopRequested) break;
+    const minScore = lvl >= 1 ? Math.max(50, baseMinScore - 10) : baseMinScore;
+    const allowAcronyms = lvl >= 2 ? true : allowAcrBase;
+    const index = buildWordIndex({ minScore, allowAcronyms, themeWords, themeBoost });
+    permutationsStr = formatPermutations(grid, index);
+    appendLog(`${ts()} Level ${lvl}: space=${permutationsStr} (minScore=${minScore}, acr=${allowAcronyms})`, lvl ? "log-warn" : "log-info");
+    await yieldToBrowser();
+
+    const seen = new Set(), deadline = preset.infinite ? Infinity : (performance.now() + preset.timeMs);
+    for (let i = 0; i < preset.attempts; i++) {
+      if (stopRequested || performance.now() >= deadline) break;
+      totalAttempts++;
+      const seed = baseSeed + i;
+      let lastLogMs = performance.now();
+      const res = await solveOnceAsync(grid, index, seed, preset.maxBacktracks, deadline, () => stopRequested, (prog) => {
+        const now = performance.now();
+        if (now - lastLogMs >= 250) {
+          lastLogMs = now;
+          const lc = totalNodesChecked + prog.nodesVisited;
+          $("statusBanner").textContent = `Attempt #${totalAttempts} · ${lc.toLocaleString()} / ${permutationsStr} checked · ${prog.filled}/${prog.total} slots`;
+          appendLog(`${ts()} #${totalAttempts} (seed=${seed}): ${prog.nodesVisited.toLocaleString()} checks, ${prog.filled}/${prog.total} slots`);
+        }
+      }, { dynamicBlack, preAddedBlacks, pinnedWord });
+
+      totalNodesChecked += res.nodesVisited || 0;
+      if (!res.solved) continue;
+      const key = res.masterGrid.join("|"); if (seen.has(key)) continue; seen.add(key);
+      const ev = evaluateGrid(res.masterGrid, res.entries);
+      if (ev.themeHits < minThemeHits) { appendLog(`${ts()} #${totalAttempts} skipped (${ev.themeHits}/${minThemeHits} theme)`, "log-warn"); continue; }
+      const isNewBest = ev.total > bestEval; if (isNewBest) bestEval = ev.total;
+      found.push({ ...res, eval: ev, relaxLevel: lvl, permutationsStr, totalNodesChecked });
+      found.sort((a, b) => b.eval.total - a.eval.total);
+      if (found.length > multiPv) found = found.slice(0, multiPv);
+      appendLog(`${ts()} ✓ #${totalAttempts} SOLVED (${Math.round(res.ms)}ms) Eval=${ev.total} theme=${ev.themeHits}${isNewBest ? " ★" : ""}`, "log-ok");
+      solutions = found; activeSolIdx = 0; renderPvBar(); renderSolution(0);
+      if (preset.infinite) break;
+    }
+    if (found.length > 0) { usedLevel = lvl; break; }
+  }
+
+  const elapsedMs = Math.round(performance.now() - tAll);
+  isRunning = false; $("btnGenerate").disabled = false; $("btnStop").disabled = true; $("btnGenerate").textContent = "Generate";
+  if (!found.length) {
+    solutions = []; $("pvBar").innerHTML = "";
+    $("statusBanner").textContent = `${stopRequested ? "Stopped" : "No solution"} (${totalNodesChecked.toLocaleString()} / ${permutationsStr} checked).`;
+    $("statusBanner").className = "status-bar err";
+    return;
+  }
+  solutions = found; activeSolIdx = 0;
+  $("statusBanner").textContent = `${found.length} puzzle(s) in ${elapsedMs}ms · ${totalNodesChecked.toLocaleString()} / ${permutationsStr} checked`;
+  $("statusBanner").className = "status-bar ok";
+  renderPvBar(); renderSolution(0);
+}
+
+function renderPvBar() {
+  const bar = $("pvBar"); bar.innerHTML = "";
+  solutions.forEach((sol, idx) => {
+    const b = document.createElement("button");
+    b.className = "pv-pill" + (idx === activeSolIdx ? " active" : "");
+    b.textContent = `#${idx + 1} · ${sol.eval.total} (★${sol.eval.themeHits})`;
+    b.addEventListener("click", () => { activeSolIdx = idx; renderPvBar(); renderSolution(idx); });
+    bar.appendChild(b);
+  });
+}
+
+function renderSolution(idx) {
+  const sol = solutions[idx];
+  if (sol.grid) activeGrid = sol.grid;
+  const grid = activeGrid, H = grid.H, W = grid.W;
+
+  $("metricsBar").innerHTML = `
+    <div class="metric"><span>Checked:</span><b>${(sol.nodesVisited || 0).toLocaleString()} / ${sol.permutationsStr}</b></div>
+    <div class="metric"><span>Eval:</span><b>${sol.eval.total}</b></div>
+    <div class="metric"><span>Theme:</span><b>${sol.eval.themeHits}</b></div>
+    <div class="metric"><span>Dyn #:</span><b>${sol.dynamicBlacksAdded || 0}</b></div>
+    <div class="metric"><span>Time:</span><b>${Math.round(sol.ms)}ms</b></div>
+  `;
+
+  const themeCells = new Set();
+  for (const e of sol.entries) if (e.isTheme) {
+    for (let i = 0; i < e.len; i++) themeCells.add(`${e.dir === "A" ? e.row : e.row + i},${e.dir === "A" ? e.col + i : e.col}`);
+  }
+  const cellNums = {}; for (const s of grid.slots) cellNums[`${s.row},${s.col}`] = s.num;
+
+  const maxW = Math.min(window.innerWidth - 36, 460);
+  const cellSize = Math.floor(Math.min(54, (maxW - (W - 1) * 2 - 4) / W));
+  const fontSize = Math.max(12, Math.floor(cellSize * 0.48)) + "px";
+
+  const gridEl = $("grid"); gridEl.innerHTML = "";
+  gridEl.style.gridTemplateColumns = `repeat(${W}, ${cellSize}px)`;
+  gridEl.style.gridTemplateRows = `repeat(${H}, ${cellSize}px)`;
+  cellEls = Array.from({ length: H }, () => Array(W).fill(null));
+  inputEls = Array.from({ length: H }, () => Array(W).fill(null));
+
+  let firstWhite = null;
+  for (let r = 0; r < H; r++) for (let c = 0; c < W; c++) {
+    const cell = document.createElement("div");
+    if (sol.masterGrid[r][c] === "#") { cell.className = "cell black"; gridEl.appendChild(cell); cellEls[r][c] = cell; continue; }
+    if (!firstWhite) firstWhite = [r, c];
+    cell.className = "cell" + (currentMode === "inspect" && themeCells.has(`${r},${c}`) ? " theme-hl" : "");
+    if (cellNums[`${r},${c}`]) { const sp = document.createElement("span"); sp.className = "cell-num"; sp.textContent = cellNums[`${r},${c}`]; cell.appendChild(sp); }
+    const inp = document.createElement("input");
+    inp.maxLength = 1; inp.autocomplete = "off"; inp.style.fontSize = fontSize;
+    inp.value = currentMode === "inspect" ? sol.masterGrid[r][c] : "";
+    inp.readOnly = currentMode === "inspect";
+    inp.addEventListener("click", () => {
+      if (activeRow === r && activeCol === c) activeDir = activeDir === "A" ? "D" : "A";
+      else { activeRow = r; activeCol = c; }
+      highlightActive();
+    });
+    inp.addEventListener("input", () => {
+      if (currentMode !== "play") return;
+      const v = inp.value.replace(/[^a-zA-Z]/g, "").toUpperCase().slice(-1);
+      inp.value = v; cellEls[r][c].classList.remove("correct", "wrong");
+      if (v) {
+        const nr = activeDir === "D" ? r + 1 : r, nc = activeDir === "A" ? c + 1 : c;
+        if (nr < H && nc < W && sol.masterGrid[nr][nc] !== "#") { activeRow = nr; activeCol = nc; highlightActive(); inputEls[nr][nc].focus(); }
+      }
+    });
+    cell.appendChild(inp); gridEl.appendChild(cell); cellEls[r][c] = cell; inputEls[r][c] = inp;
+  }
+
+  const across = sol.entries.filter(e => e.dir === "A"), down = sol.entries.filter(e => e.dir === "D");
+  $("acrossHeader").textContent = `Across (${across.length})`;
+  $("downHeader").textContent = `Down (${down.length})`;
+  for (const [el, items] of [[$("acrossList"), across], [$("downList"), down]]) {
+    el.innerHTML = "";
+    for (const e of items) {
+      const div = document.createElement("div"); div.className = "word-chip"; div.dataset.id = e.slot_id;
+      const txt = currentMode === "inspect" ? e.entry : `${"_".repeat(e.len)} (${e.len})`;
+      const tag = e.isTheme ? `<span class="tag-pill theme">★</span>` : `<span class="tag-pill">${e.score}</span>`;
+      div.innerHTML = `<span><strong>${e.slot_id}</strong>${txt}</span>${tag}`;
+      div.addEventListener("click", () => { activeDir = e.dir; activeRow = e.row; activeCol = e.col; highlightActive(); if (inputEls[e.row][e.col]) inputEls[e.row][e.col].focus(); });
+      el.appendChild(div);
+    }
+  }
+  if (firstWhite) { activeRow = firstWhite[0]; activeCol = firstWhite[1]; activeDir = "A"; highlightActive(); }
+}
+
+function findSlot(r, c, dir) {
+  return activeGrid.slots.find(s => s.dir === dir && (dir === "A" ? s.row === r && c >= s.col && c < s.col + s.len : s.col === c && r >= s.row && r < s.row + s.len));
+}
+
+function highlightActive() {
+  if (!activeGrid) return;
+  for (let r = 0; r < activeGrid.H; r++) for (let c = 0; c < activeGrid.W; c++) if (cellEls[r][c]) cellEls[r][c].classList.remove("active", "word-hl");
+  const slot = findSlot(activeRow, activeCol, activeDir);
+  if (slot) {
+    for (const [rr, cc] of slot.cells) cellEls[rr][cc].classList.add("word-hl");
+    document.querySelectorAll(".word-chip").forEach(el => el.classList.toggle("active", el.dataset.id === slot.id));
+  }
+  if (cellEls[activeRow][activeCol]) cellEls[activeRow][activeCol].classList.add("active");
+}
+
+$("btnCheck").addEventListener("click", () => {
+  const sol = solutions[activeSolIdx]; let wrong = 0, empty = 0;
+  for (let r = 0; r < activeGrid.H; r++) for (let c = 0; c < activeGrid.W; c++) {
+    if (sol.masterGrid[r][c] === "#") continue;
+    const v = inputEls[r][c].value; cellEls[r][c].classList.remove("correct", "wrong");
+    if (!v) { empty++; continue; }
+    if (v === sol.masterGrid[r][c]) cellEls[r][c].classList.add("correct"); else { cellEls[r][c].classList.add("wrong"); wrong++; }
+  }
+  $("statusBanner").textContent = wrong === 0 && empty === 0 ? "Solved! Every square matches." : wrong > 0 ? `${wrong} incorrect letter(s).` : `${empty} square(s) left.`;
+  $("statusBanner").className = "status-bar" + (wrong > 0 ? " err" : empty === 0 ? " ok" : "");
+});
+$("btnRevealCell").addEventListener("click", () => {
+  const sol = solutions[activeSolIdx]; if (!sol || sol.masterGrid[activeRow][activeCol] === "#") return;
+  inputEls[activeRow][activeCol].value = sol.masterGrid[activeRow][activeCol];
+  cellEls[activeRow][activeCol].classList.remove("wrong"); cellEls[activeRow][activeCol].classList.add("correct");
+});
+$("btnRevealWord").addEventListener("click", () => {
+  const sol = solutions[activeSolIdx], slot = findSlot(activeRow, activeCol, activeDir); if (!sol || !slot) return;
+  for (const [r, c] of slot.cells) { inputEls[r][c].value = sol.masterGrid[r][c]; cellEls[r][c].classList.remove("wrong"); cellEls[r][c].classList.add("correct"); }
+});
+$("btnClear").addEventListener("click", () => {
+  for (let r = 0; r < activeGrid.H; r++) for (let c = 0; c < activeGrid.W; c++) if (inputEls[r][c]) { inputEls[r][c].value = ""; cellEls[r][c].classList.remove("correct", "wrong"); }
+});
+$("btnCopyGrid").addEventListener("click", () => {
+  if (!solutions.length) return;
+  navigator.clipboard?.writeText(solutions[activeSolIdx].masterGrid.join("\n"));
+  $("statusBanner").textContent = "Copied MASTER_GRID to clipboard!"; $("statusBanner").className = "status-bar ok";
+});
+$("btnExportJson").addEventListener("click", () => {
+  if (!solutions.length) return;
+  const blob = new Blob([JSON.stringify(solutions[activeSolIdx], null, 2)], { type: "application/json" });
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob);
+  a.download = `crossword_${activeGrid.H}x${activeGrid.W}_seed${solutions[activeSolIdx].seed}.json`; a.click();
+});
+$("btnGenerate").addEventListener("click", runGeneration);
+
+// Load dictionary on startup & auto-generate initial puzzle
+const DICT_URL = "https://raw.githubusercontent.com/UpDownAndSideways/crossword-engine/main/pwa/public/dict.json";
+fetch("/dict.json")
+  .then(r => (r.ok ? r.json() : Promise.reject()))
+  .catch(() => fetch(DICT_URL).then(r => r.json()))
+  .then(d => {
+    COMPACT_DICT = d;
+    runGeneration();
+  })
+  .catch(err => {
+    $("statusBanner").textContent = "Failed to load dictionary: " + err.message;
+    $("statusBanner").className = "status-bar err";
+  });
+</script>
+</body>
+</html>
