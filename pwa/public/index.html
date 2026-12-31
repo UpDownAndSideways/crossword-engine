@@ -109,7 +109,7 @@
   .status-bar.err { color: var(--err); border-color: rgba(248,113,113,0.35); }
 
   /* Crossword Board */
-  .grid-wrap { display: flex; justify-content: center; }
+  .grid-wrap { display: flex; justify-content: safe center; overflow-x: auto; -webkit-overflow-scrolling: touch; padding-bottom: 4px; }
   .grid {
     display: grid; gap: 2px; background: var(--border);
     padding: 2px; border-radius: 10px; width: fit-content; user-select: none;
@@ -305,6 +305,7 @@
             <option value="7x7">7×7 Symmetric</option>
             <option value="9x9_gen">9×9 Generated Symmetric</option>
             <option value="11x11">11×11 Dense Symmetric</option>
+            <option value="21x21_gen">21×21 Sunday Crossword</option>
           </select>
         </div>
         <div class="field" id="densityWrap" style="display:none;">
@@ -865,7 +866,10 @@ document.querySelectorAll(".tab-item").forEach(btn => {
   });
 });
 
-$("gridMode").addEventListener("change", () => { $("densityWrap").style.display = $("gridMode").value === "9x9_gen" ? "flex" : "none"; });
+$("gridMode").addEventListener("change", () => {
+  const v = $("gridMode").value;
+  $("densityWrap").style.display = (v === "9x9_gen" || v === "21x21_gen") ? "flex" : "none";
+});
 $("densitySlider").addEventListener("input", e => { $("densityVal").textContent = e.target.value + "%"; });
 $("minScoreSlider").addEventListener("input", e => { $("minScoreVal").textContent = e.target.value; });
 $("boostSlider").addEventListener("input", e => { $("boostVal").textContent = "+" + e.target.value; });
@@ -925,7 +929,11 @@ async function runGeneration() {
   const themeBoost = parseInt($("boostSlider").value, 10);
   const preset = EFFORT_PRESETS[currentPreset];
 
-  const maskRows = mode === "9x9_gen" ? generateSymmetricMask(9, parseInt($("densitySlider").value, 10) / 100, baseSeed) : PRESET_MASKS[mode];
+  const maskRows = mode === "9x9_gen"
+    ? generateSymmetricMask(9, parseInt($("densitySlider").value, 10) / 100, baseSeed)
+    : mode === "21x21_gen"
+      ? generateSymmetricMask(21, parseInt($("densitySlider").value, 10) / 100, baseSeed)
+      : PRESET_MASKS[mode];
   let grid = parseGrid(maskRows), preAddedBlacks = 0;
   if (dynamicBlack && maxLen < 11) { const seg = proactivelySegmentGrid(grid, maxLen); grid = seg.grid; preAddedBlacks = seg.added; }
   activeGrid = grid;
@@ -1022,9 +1030,9 @@ function renderSolution(idx) {
   }
   const cellNums = {}; for (const s of grid.slots) cellNums[`${s.row},${s.col}`] = s.num;
 
-  const maxW = Math.min(window.innerWidth - 36, 460);
-  const cellSize = Math.floor(Math.min(54, (maxW - (W - 1) * 2 - 4) / W));
-  const fontSize = Math.max(12, Math.floor(cellSize * 0.48)) + "px";
+  const maxW = Math.min(window.innerWidth - 36, 560);
+  const cellSize = Math.max(22, Math.floor(Math.min(54, (maxW - (W - 1) * 2 - 4) / W)));
+  const fontSize = Math.max(11, Math.floor(cellSize * 0.48)) + "px";
 
   const gridEl = $("grid"); gridEl.innerHTML = "";
   gridEl.style.gridTemplateColumns = `repeat(${W}, ${cellSize}px)`;
