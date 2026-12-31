@@ -248,6 +248,7 @@
         <option value="7x7">7×7 Symmetric</option>
         <option value="9x9_gen">9×9 Generated Symmetric</option>
         <option value="11x11">11×11 Dense Symmetric</option>
+        <option value="21x21_gen">21×21 Sunday Crossword</option>
       </select>
     </div>
 
@@ -995,7 +996,8 @@ let cellEls = [], inputEls = [];
 const $ = id => document.getElementById(id);
 
 $("gridMode").addEventListener("change", () => {
-  $("densityWrap").style.display = $("gridMode").value === "9x9_gen" ? "flex" : "none";
+  const v = $("gridMode").value;
+  $("densityWrap").style.display = (v === "9x9_gen" || v === "21x21_gen") ? "flex" : "none";
 });
 $("densitySlider").addEventListener("input", e => { $("densityVal").textContent = e.target.value + "%"; });
 $("minScoreSlider").addEventListener("input", e => { $("minScoreVal").textContent = e.target.value; });
@@ -1105,7 +1107,9 @@ async function runGeneration() {
 
   const maskRows = mode === "9x9_gen"
     ? generateSymmetricMask(9, parseInt($("densitySlider").value, 10) / 100, baseSeed)
-    : PRESET_MASKS[mode];
+    : mode === "21x21_gen"
+      ? generateSymmetricMask(21, parseInt($("densitySlider").value, 10) / 100, baseSeed)
+      : PRESET_MASKS[mode];
   let grid = parseGrid(maskRows);
   let preAddedBlacks = 0;
   if (dynamicBlack && maxLen < 11) {
@@ -1303,8 +1307,8 @@ function renderSolution(idx) {
   const cellNums = {};
   for (const s of grid.slots) cellNums[`${s.row},${s.col}`] = s.num;
 
-  const cellSize = H <= 5 ? 58 : H <= 7 ? 48 : H <= 9 ? 42 : 38;
-  const fontSize = H <= 5 ? "1.5rem" : H <= 7 ? "1.25rem" : "1.05rem";
+  const cellSize = H <= 5 ? 58 : H <= 7 ? 48 : H <= 9 ? 42 : H <= 11 ? 38 : 26;
+  const fontSize = H <= 5 ? "1.5rem" : H <= 7 ? "1.25rem" : H <= 11 ? "1.05rem" : "0.78rem";
 
   const gridEl = $("grid");
   gridEl.innerHTML = "";
