@@ -83,28 +83,40 @@ def solve_grid(
     for slot in grid.slots:
         slots_by_length.setdefault(slot.length, []).append(slot.slot_id)
 
-    # Deterministic per-seed tie-breaker for MRV slot selection
+    # Deterministic per-seed tie-breaker for slot selection
     slot_tie_order = {s.slot_id: rng.random() for s in grid.slots}
 
-    # Working state
-    domains: dict[str, int] = dict(grid.initial_domains)
-    assigned: dict[str, int] = {}  # slot_id -> word bit index
+    # dom/wdeg conflict weights (preserved across rapid restarts!)
+    slot_weight: dict[str, float] = {s.slot_id: 1.0 for s in grid.slots}
     fail_count: Counter[str] = Counter()
-
-    # Pre-assign any pinned seeds (their domains are already singleton bitmasks)
-    for sid, seed_word in grid.pinned_seeds.items():
-        idx = word_index.get_index(seed_word)
-        if idx is not None:
-            assigned[sid] = idx
 
     total_slots = len(grid.slots)
     backtracks = 0
     nodes_visited = 0
     stop_reason = "exhausted"
 
+    # Working state (reset on each geometric restart)
+    domains: dict[str, int] = dict(grid.initial_domains)
+    assigned: dict[str, int] = {}
+
+    def _reset_state() -> None:
+        domains.clear()
+        domains.update(grid.initial_domains)
+        assigned.clear()
+        for sid, seed_word in grid.pinned_seeds.items():
+            idx = word_index.get_index(seed_word)
+            if idx is not None:
+                assigned[sid] = idx
+
+    _reset_state()
+
     def _undo(trail: list[tuple[str, int]]) -> None:
         for sid, old_dom in reversed(trail):
             domains[sid] = old_dom
+
+    def _record_fail(sid: str) -> None:
+        fail_count[sid] += 1
+        slot_weight[sid] += 1.0
 
     def _propagate(start_sid: str, word_idx: int, trail: list[tuple[str, int]]) -> bool:
         """Assign word_idx to start_sid, prune duplicate word from same-length slots, and run AC-3."""
@@ -127,7 +139,7 @@ def solve_grid(
             if odom & new_dom:
                 ndom = odom & clear_mask
                 if ndom == 0:
-                    fail_count[other_sid] += 1
+                    _record_fail(other_sid)
                     return False
                 trail.append((other_sid, odom))
                 domains[other_sid] = ndom
@@ -150,7 +162,7 @@ def solve_grid(
 
                 allowed_26 = _allowed_letter_mask(dom, pm_a[cr.my_pos])
                 if allowed_26 == 0:
-                    fail_count[sid] += 1
+                    _record_fail(sid)
                     return False
 
                 new_other_dom = _filter_domain_by_letters(
@@ -159,7 +171,7 @@ def solve_grid(
                     allowed_26,
                 )
                 if new_other_dom == 0:
-                    fail_count[other_id] += 1
+                    _record_fail(other_id)
                     return False
 
                 if new_other_dom != other_dom:
@@ -172,9 +184,9 @@ def solve_grid(
         return True
 
     def _select_mrv_slot() -> str | None:
-        """Pick unfilled slot with smallest domain > 0; tie-break by most unfilled crossings, then seeded order."""
+        """Pick unfilled slot minimizing dom/wdeg (domain_size / conflict_weight)."""
         best_sid: str | None = None
-        best_key: tuple[int, int, float] | None = None
+        best_key: tuple[float, int, float] | None = None
 
         for slot in grid.slots:
             sid = slot.slot_id
@@ -184,14 +196,15 @@ def solve_grid(
             if dom_size == 0:
                 return sid  # immediate failure
             unfilled_cross = sum(1 for cr in crossings[sid] if cr.other_slot_id not in assigned)
-            key = (dom_size, -unfilled_cross, slot_tie_order[sid])
+            ratio = dom_size / slot_weight[sid]
+            key = (ratio, -unfilled_cross, slot_tie_order[sid])
             if best_key is None or key < best_key:
                 best_key = key
                 best_sid = sid
         return best_sid
 
     def _order_candidates(sid: str) -> list[int]:
-        """Fast LCV + word_score + theme_bonus + seeded jitter ordering."""
+        """Fast Bottleneck LCV + word_score + theme_bonus + seeded jitter ordering."""
         dom = domains[sid]
         slot_len = slots_by_id[sid].length
         entries = entries_by_length[slot_len]
@@ -227,8 +240,6 @@ def solve_grid(
                 candidate_indices.append(lsb.bit_length() - 1)
                 m ^= lsb
         else:
-            # Sample up to max_eval set bits starting from a seeded random offset
-            # so large same-score domains explore the full A-Z alphabet, not just 'A' words.
             offset = rng.randrange(n_total)
             candidate_indices = []
             hi = dom >> offset
@@ -243,10 +254,12 @@ def solve_grid(
                     candidate_indices.append(lsb.bit_length() - 1)
                     lo ^= lsb
 
+        bottleneck_weight = 6.0
         for idx in candidate_indices:
             e: WordEntry = entries[idx]
             word = e.entry
             lcv = 0.0
+            min_cross = 1e9
             dead = False
             for my_pos, table in cross_log_tables:
                 val = table[ord(word[my_pos]) - _ORD_A]
@@ -254,18 +267,24 @@ def solve_grid(
                     dead = True
                     break
                 lcv += val
+                if val < min_cross:
+                    min_cross = val
             if dead:
                 continue
+            bn_bonus = (bottleneck_weight * min_cross) if cross_log_tables else 0.0
             total_score = (
                 e.score
                 + e.theme_boost
                 + lcv_weight * lcv
+                + bn_bonus
                 + (rng.uniform(0.0, jitter) if jitter > 0.0 else 0.0)
             )
             scored.append((total_score, idx))
 
         scored.sort(key=lambda x: x[0], reverse=True)
         return [idx for _, idx in scored]
+
+    restart_limit = 0
 
     def _search() -> bool:
         nonlocal backtracks, nodes_visited, stop_reason
@@ -284,7 +303,7 @@ def solve_grid(
         if sid is None:
             return True
         if domains[sid] == 0:
-            fail_count[sid] += 1
+            _record_fail(sid)
             return False
 
         candidates = _order_candidates(sid)
@@ -300,17 +319,32 @@ def solve_grid(
             del assigned[sid]
             _undo(trail)
 
-            if stop_reason in {"timeout", "interrupted", "backtrack_limit"}:
+            if stop_reason in {"timeout", "interrupted", "backtrack_limit", "restart"}:
                 return False
 
             backtracks += 1
             if backtracks >= max_backtracks:
                 stop_reason = "backtrack_limit"
                 return False
+            if backtracks >= restart_limit:
+                stop_reason = "restart"
+                return False
 
         return False
 
-    solved = _search()
+    # Geometric rapid restarts preserving dom/wdeg conflict weights
+    solved = False
+    restart_budget = 400
+    while True:
+        restart_limit = min(max_backtracks, backtracks + restart_budget)
+        stop_reason = "exhausted"
+        if _search():
+            solved = True
+            break
+        if stop_reason != "restart":
+            break
+        _reset_state()
+        restart_budget = int(restart_budget * 1.6)
     solve_ms = (time.perf_counter() - t0) * 1000.0
 
     if solved:
