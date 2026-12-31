@@ -157,7 +157,8 @@
         <option value="nature">Nature Pack</option>
         <option value="custom">Custom</option>
       </select>
-      <button class="primary" id="btnGenerate">Pin &amp; Calculate</button>
+      <button class="primary" id="btnPinStep">1. Pin Template</button>
+      <button class="primary" id="btnFillStep" disabled style="background:var(--ok);color:#052014;">2. Fill Template</button>
       <button class="danger" id="btnStop" disabled>Stop</button>
     </div>
   </header>
@@ -371,26 +372,23 @@ function proactivelySegmentGrid(grid, maxLen) {
   return grid;
 }
 
-async function pinAndSolve(grid, index, whitelist, seed, shouldStop) {
-  const t0 = performance.now(), rng = makeRng(seed);
+function createSolverContext(grid, index, seed) {
+  const rng = makeRng(seed);
   const slots = grid.slots, byId = grid.byId, crossings = grid.crossings;
   const slotsByLen = {}, tieOrder = {}, slotWeight = {};
   for (const s of slots) {
     (slotsByLen[s.len] ||= []).push(s.id);
     tieOrder[s.id] = rng(); slotWeight[s.id] = 1.0;
   }
-
   const domains = {}, assigned = {}, protectedCells = new Set();
-  let assignedCount = 0, nodesVisited = 0, backtracks = 0;
+  let assignedCount = 0;
 
   function undo(trail) { for (let i = trail.length - 1; i >= 0; i--) domains[trail[i][0]] = trail[i][1]; }
-
   function domainLog10() {
     let sum = 0;
     for (const s of slots) { const c = bitCount(domains[s.id]); if (c > 0) sum += Math.log10(c); }
     return sum;
   }
-
   function propagate(startId, wordIdx, trail) {
     const sLen = byId[startId].len, newDom = 1n << BigInt(wordIdx);
     if (domains[startId] !== newDom) { trail.push([startId, domains[startId]]); domains[startId] = newDom; }
@@ -421,10 +419,25 @@ async function pinAndSolve(grid, index, whitelist, seed, shouldStop) {
     }
     return true;
   }
+  function renderChars() {
+    const chars = grid.rows.map(r => r.split(""));
+    for (const [sid, wIdx] of Object.entries(assigned)) {
+      const s = byId[sid], w = index.byLen[s.len][wIdx].entry;
+      s.cells.forEach(([r, c], p) => { chars[r][c] = w[p]; });
+    }
+    return chars.map(r => r.join(""));
+  }
 
-  // Initialize & record per-word permutation waterfall
-  for (const s of slots) domains[s.id] = index.allMask[s.len] || 0n;
-  const rawLog10 = domainLog10();
+  return { rng, slots, byId, crossings, slotsByLen, tieOrder, slotWeight, domains, assigned, protectedCells,
+    getAssignedCount: () => assignedCount, setAssignedCount: v => { assignedCount = v; },
+    undo, domainLog10, propagate, renderChars };
+}
+
+// === STEP 1: Build Pinned Template (Instant) ===
+function buildPinnedTemplate(grid, index, whitelist, seed) {
+  const ctx = createSolverContext(grid, index, seed);
+  for (const s of ctx.slots) ctx.domains[s.id] = index.allMask[s.len] || 0n;
+  const rawLog10 = ctx.domainLog10();
   const waterfall = [{ label: "Unconstrained Grid", log10: rawLog10, isBase: true }];
   const pinned = [], skipped = [], pinnedSlotSet = new Set();
 
@@ -434,27 +447,48 @@ async function pinAndSolve(grid, index, whitelist, seed, shouldStop) {
     const wIdx = entries.findIndex(e => e.entry === word);
     if (wIdx < 0) { skipped.push(word); continue; }
     const bit = 1n << BigInt(wIdx);
-    const cands = slots.filter(s => s.len === word.length && assigned[s.id] === undefined && (domains[s.id] & bit) !== 0n);
-    for (let i = cands.length - 1; i > 0; i--) { const j = Math.floor(rng() * (i + 1)); [cands[i], cands[j]] = [cands[j], cands[i]]; }
-    cands.sort((a, b) => b.cells.filter(([r,c]) => protectedCells.has(`${r},${c}`)).length - a.cells.filter(([r,c]) => protectedCells.has(`${r},${c}`)).length);
+    const cands = ctx.slots.filter(s => s.len === word.length && ctx.assigned[s.id] === undefined && (ctx.domains[s.id] & bit) !== 0n);
+    for (let i = cands.length - 1; i > 0; i--) { const j = Math.floor(ctx.rng() * (i + 1)); [cands[i], cands[j]] = [cands[j], cands[i]]; }
+    cands.sort((a, b) => b.cells.filter(([r,c]) => ctx.protectedCells.has(`${r},${c}`)).length - a.cells.filter(([r,c]) => ctx.protectedCells.has(`${r},${c}`)).length);
 
     let placed = false;
     for (const s of cands) {
       const trail = [];
-      assigned[s.id] = wIdx; assignedCount++;
-      if (propagate(s.id, wIdx, trail)) {
-        pinned.push({ word, slot_id: s.id });
+      ctx.assigned[s.id] = wIdx; ctx.setAssignedCount(ctx.getAssignedCount() + 1);
+      if (ctx.propagate(s.id, wIdx, trail)) {
+        pinned.push({ word, slot_id: s.id, wordIdx: wIdx });
         pinnedSlotSet.add(s.id);
-        s.cells.forEach(([r, c]) => protectedCells.add(`${r},${c}`));
-        waterfall.push({ label: `🔒 ${s.id}: ${word}`, log10: domainLog10(), isBase: false });
+        s.cells.forEach(([r, c]) => ctx.protectedCells.add(`${r},${c}`));
+        waterfall.push({ label: `🔒 ${s.id}: ${word}`, log10: ctx.domainLog10(), isBase: false });
         placed = true;
         break;
       }
-      delete assigned[s.id]; assignedCount--; undo(trail);
+      delete ctx.assigned[s.id]; ctx.setAssignedCount(ctx.getAssignedCount() - 1); ctx.undo(trail);
     }
     if (!placed) skipped.push(word);
   }
-  const postPinLog10 = domainLog10();
+
+  return {
+    grid, index, pinned, skipped, pinnedSlotSet,
+    rawLog10, postPinLog10: ctx.domainLog10(), waterfall,
+    templateGrid: ctx.renderChars(),
+    pinnedDomains: { ...ctx.domains },
+    pinnedAssigned: { ...ctx.assigned },
+    pinnedCount: ctx.getAssignedCount()
+  };
+}
+
+// === STEP 2: Fill Around Locked Template ===
+async function fillAroundTemplate(tpl, fillSeed, shouldStop) {
+  const t0 = performance.now();
+  const ctx = createSolverContext(tpl.grid, tpl.index, fillSeed);
+  for (const [k, v] of Object.entries(tpl.pinnedDomains)) ctx.domains[k] = v;
+  for (const [k, v] of Object.entries(tpl.pinnedAssigned)) ctx.assigned[k] = v;
+  ctx.setAssignedCount(tpl.pinnedCount);
+
+  const { slots, byId, crossings, domains, assigned, slotWeight, tieOrder, rng, undo, propagate } = ctx;
+  const index = tpl.index;
+  let nodesVisited = 0, backtracks = 0;
 
   function selectMRV() {
     let bestId = null, bestRatio = Infinity, bestCr = -1, bestTie = Infinity;
@@ -508,34 +542,28 @@ async function pinAndSolve(grid, index, whitelist, seed, shouldStop) {
     if (now - lastYield >= 25) { await yieldToBrowser(); lastYield = performance.now(); if (shouldStop()) break; }
     const frame = stack[stack.length - 1];
     if (frame.activeTrail !== null) {
-      delete assigned[frame.sid]; assignedCount--; undo(frame.activeTrail); frame.activeTrail = null;
-      backtracks++; if (backtracks >= 3000) break;
+      delete assigned[frame.sid]; ctx.setAssignedCount(ctx.getAssignedCount() - 1); undo(frame.activeTrail); frame.activeTrail = null;
+      backtracks++; if (backtracks >= 4000) break;
     }
     if (frame.candIdx >= frame.cands.length) { stack.pop(); continue; }
     const wordIdx = frame.cands[frame.candIdx++]; nodesVisited++;
-    const trail = []; assigned[frame.sid] = wordIdx; assignedCount++;
+    const trail = []; assigned[frame.sid] = wordIdx; ctx.setAssignedCount(ctx.getAssignedCount() + 1);
     if (propagate(frame.sid, wordIdx, trail)) {
-      if (assignedCount === slots.length) { solved = true; break; }
+      if (ctx.getAssignedCount() === slots.length) { solved = true; break; }
       frame.activeTrail = trail;
       const nextSid = selectMRV();
       if (nextSid && domains[nextSid] !== 0n) stack.push({ sid: nextSid, cands: orderCandidates(nextSid), candIdx: 0, activeTrail: null });
     } else {
-      delete assigned[frame.sid]; assignedCount--; undo(trail);
-      backtracks++; if (backtracks >= 3000) break;
+      delete assigned[frame.sid]; ctx.setAssignedCount(ctx.getAssignedCount() - 1); undo(trail);
+      backtracks++; if (backtracks >= 4000) break;
     }
   }
 
-  const ms = performance.now() - t0;
-  const chars = grid.rows.map(r => r.split(""));
-  for (const [sid, wIdx] of Object.entries(assigned)) {
-    const s = byId[sid], w = index.byLen[s.len][wIdx].entry;
-    s.cells.forEach(([r, c], p) => { chars[r][c] = w[p]; });
-  }
-  return { solved, masterGrid: chars.map(r => r.join("")), pinned, skipped, pinnedSlotSet, rawLog10, postPinLog10, waterfall, nodesVisited, ms };
+  return { solved, masterGrid: ctx.renderChars(), nodesVisited, backtracks, ms: performance.now() - t0 };
 }
 
 const $ = id => document.getElementById(id);
-let isRunning = false, stopReq = false;
+let isRunning = false, stopReq = false, pinSeed = 42, fillSeed = 100, currentTemplate = null;
 
 $("themePack").addEventListener("change", e => { if (THEME_PACKS[e.target.value]) $("whitelistInput").value = THEME_PACKS[e.target.value]; });
 $("whitelistInput").addEventListener("input", () => { $("themePack").value = "custom"; });
@@ -577,57 +605,83 @@ function renderBoard(grid, masterGrid, pinnedSlotSet) {
   }
 }
 
-async function run() {
+// STEP 1 HANDLER: Pin Template
+function runStep1Pin() {
   if (isRunning) return;
-  isRunning = true; stopReq = false;
-  $("btnGenerate").disabled = true; $("btnStop").disabled = false;
-  $("statusLine").textContent = "Pinning words & calculating permutations...";
-  $("statusLine").className = "status-line";
-
   const wl = [...new Set($("whitelistInput").value.split(/[\n,]+/).map(w => w.replace(/[^A-Za-z]/g, "").toUpperCase()).filter(w => w.length >= 3 && w.length <= 11))];
   const mode = $("gridMode").value;
   let grid = parseGrid(PRESET_MASKS[mode]);
   if (mode === "11x11") grid = proactivelySegmentGrid(grid, Math.max(7, ...wl.map(w => w.length)));
   const index = buildWordIndex(wl);
 
-  let finalRes = null;
-  for (let s = 42; s < 54; s++) {
+  pinSeed++;
+  const tpl = buildPinnedTemplate(grid, index, wl, pinSeed);
+  currentTemplate = tpl;
+
+  const redLog = Math.max(0, tpl.rawLog10 - tpl.postPinLog10);
+  $("hcBefore").textContent = formatLog10(tpl.rawLog10);
+  $("hcBeforeEta").textContent = `Check-all ETA: ${formatEta(tpl.rawLog10, 5000)}`;
+  $("hcAfter").textContent = formatLog10(tpl.postPinLog10);
+  $("hcAfterEta").textContent = `Check-all ETA: ${formatEta(tpl.postPinLog10, 5000)}`;
+  $("hcReduced").textContent = `${formatLog10(redLog)}×`;
+  $("hcPinnedCount").textContent = `${tpl.pinned.length} / ${wl.length} words pinned`;
+  $("hcChecked").textContent = "0";
+  $("hcTime").textContent = "Template ready — click Step 2";
+
+  renderWaterfall(tpl.waterfall, tpl.rawLog10);
+  renderBoard(tpl.grid, tpl.templateGrid, tpl.pinnedSlotSet);
+  $("boardTitle").textContent = `Step 1: Pinned Template (${tpl.pinned.length}/${wl.length} locked)`;
+  $("statusLine").textContent = `Template ready! Click "1. Pin Template" again to shuffle layout, or "2. Fill Template" to generate the crossword.`;
+  $("statusLine").className = "status-line ok";
+  $("btnFillStep").disabled = false;
+}
+
+// STEP 2 HANDLER: Generate Fill Around Locked Template
+async function runStep2Fill() {
+  if (isRunning || !currentTemplate) return;
+  isRunning = true; stopReq = false;
+  $("btnPinStep").disabled = true; $("btnFillStep").disabled = true; $("btnStop").disabled = false;
+  $("statusLine").textContent = "Step 2: Generating fill around your locked template...";
+  $("statusLine").className = "status-line";
+
+  let res = null;
+  let totalChecked = 0;
+  const tStart = performance.now();
+  for (let attempt = 0; attempt < 10; attempt++) {
     if (stopReq) break;
-    const res = await pinAndSolve(grid, index, wl, s, () => stopReq);
-    finalRes = res;
+    fillSeed++;
+    res = await fillAroundTemplate(currentTemplate, fillSeed, () => stopReq);
+    totalChecked += res.nodesVisited;
     if (res.solved) break;
     await yieldToBrowser();
   }
 
-  isRunning = false; $("btnGenerate").disabled = false; $("btnStop").disabled = true;
-  if (!finalRes) return;
+  const totalMs = Math.round(performance.now() - tStart);
+  isRunning = false;
+  $("btnPinStep").disabled = false; $("btnFillStep").disabled = false; $("btnStop").disabled = true;
+  if (!res) return;
 
-  const rate = finalRes.ms > 5 ? (finalRes.nodesVisited / (finalRes.ms / 1000)) : 5000;
-  const redLog = Math.max(0, finalRes.rawLog10 - finalRes.postPinLog10);
+  const rate = totalMs > 5 ? (totalChecked / (totalMs / 1000)) : 5000;
+  $("hcBeforeEta").textContent = `Check-all ETA: ${formatEta(currentTemplate.rawLog10, rate)}`;
+  $("hcAfterEta").textContent = `Check-all ETA: ${formatEta(currentTemplate.postPinLog10, rate)}`;
+  $("hcChecked").textContent = totalChecked.toLocaleString();
+  $("hcTime").textContent = `Solve time: ${totalMs} ms`;
+  renderBoard(currentTemplate.grid, res.masterGrid, currentTemplate.pinnedSlotSet);
 
-  $("hcBefore").textContent = formatLog10(finalRes.rawLog10);
-  $("hcBeforeEta").textContent = `Check-all ETA: ${formatEta(finalRes.rawLog10, rate)}`;
-  $("hcAfter").textContent = formatLog10(finalRes.postPinLog10);
-  $("hcAfterEta").textContent = `Check-all ETA: ${formatEta(finalRes.postPinLog10, rate)}`;
-  $("hcReduced").textContent = `${formatLog10(redLog)}×`;
-  $("hcPinnedCount").textContent = `${finalRes.pinned.length} / ${wl.length} words pinned`;
-  $("hcChecked").textContent = finalRes.nodesVisited.toLocaleString();
-  $("hcTime").textContent = `Solve time: ${Math.round(finalRes.ms)} ms`;
-
-  renderWaterfall(finalRes.waterfall, finalRes.rawLog10);
-  renderBoard(grid, finalRes.masterGrid, finalRes.pinnedSlotSet);
-
-  if (finalRes.solved) {
-    $("statusLine").textContent = `Solved! Locked ${finalRes.pinned.length}/${wl.length} words.`;
+  if (res.solved) {
+    $("boardTitle").textContent = "Step 2: Completed Crossword (Template Locked)";
+    $("statusLine").textContent = `Solved in ${totalMs} ms around your exact template! Click "2. Fill Template" again for another fill.`;
     $("statusLine").className = "status-line ok";
   } else {
-    $("statusLine").textContent = `Pinned ${finalRes.pinned.length}/${wl.length} words (partial fill shown).`;
+    $("boardTitle").textContent = "Step 2: Partial Fill (Try Shuffling Step 1 Template)";
+    $("statusLine").textContent = `Template was too tight to finish (${totalChecked.toLocaleString()} checks). Click "1. Pin Template" to try another pin layout.`;
     $("statusLine").className = "status-line err";
   }
 }
 
-$("btnGenerate").addEventListener("click", run);
-run();
+$("btnPinStep").addEventListener("click", runStep1Pin);
+$("btnFillStep").addEventListener("click", runStep2Fill);
+runStep1Pin();
 </script>
 </body>
 </html>
