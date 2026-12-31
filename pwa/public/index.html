@@ -443,6 +443,7 @@ let COMPACT_DICT = null;
 const PRESET_MASKS = {
   "5x5": [".....",".....",".....",".....","....."],
   "7x7": ["....###",".......",".......","...#...",".......",".......","###...."],
+  "21x21_gen": ["....#.....#.....#....","....#.....#.....#....","....#.....#.....#....",".....#.....#.......##","###...##.....#...####","####...##...###...###","....#.....#....##....","....#....##.....#....","....##...###....#....","###...##.....#.......","...#...##...##...#...",".......#.....##...###","....#....###...##....","....#.....##....#....","....##....#.....#....","###...###...##...####","####...#.....##...###","##.......#.....#.....","....#.....#.....#....","....#.....#.....#....","....#.....#.....#...."],
   "11x11": [
     "...#.......","...#.......","...........","###....#...","##...#.....",
     "##...#...##",".....#...##","...#....###","...........",".......#...",".......#..."
@@ -931,9 +932,7 @@ async function runGeneration() {
 
   const maskRows = mode === "9x9_gen"
     ? generateSymmetricMask(9, parseInt($("densitySlider").value, 10) / 100, baseSeed)
-    : mode === "21x21_gen"
-      ? generateSymmetricMask(21, parseInt($("densitySlider").value, 10) / 100, baseSeed)
-      : PRESET_MASKS[mode];
+    : PRESET_MASKS[mode];
   let grid = parseGrid(maskRows), preAddedBlacks = 0;
   if (dynamicBlack && maxLen < 11) { const seg = proactivelySegmentGrid(grid, maxLen); grid = seg.grid; preAddedBlacks = seg.added; }
   activeGrid = grid;
@@ -971,7 +970,7 @@ async function runGeneration() {
       }, { dynamicBlack, preAddedBlacks, pinnedWord });
 
       totalNodesChecked += res.nodesVisited || 0;
-      if (!res.solved) continue;
+      if (!res.solved) { if (res.reason === "empty_domain") { appendLog(`${ts()} Impossible mask/dictionary (empty domain) — stopping.`, "log-err"); break; } await yieldToBrowser(); continue; }
       const key = res.masterGrid.join("|"); if (seen.has(key)) continue; seen.add(key);
       const ev = evaluateGrid(res.masterGrid, res.entries);
       if (ev.themeHits < minThemeHits) { appendLog(`${ts()} #${totalAttempts} skipped (${ev.themeHits}/${minThemeHits} theme)`, "log-warn"); continue; }

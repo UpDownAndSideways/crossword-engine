@@ -1,4 +1,4 @@
-const CACHE_NAME = "crossword-studio-v2";
+const CACHE_NAME = "crossword-studio-v3";
 const PRECACHE = ["/", "/index.html", "/manifest.json", "/dict.json", "/icon-192.png", "/icon-512.png"];
 
 self.addEventListener("install", (e) => {
