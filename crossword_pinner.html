@@ -525,6 +525,32 @@ function tryPlaceDynamicBlack(curGrid, bottleneckSid, protectedCells) {
   return null;
 }
 
+function formatLog10(log10Val) {
+  if (log10Val <= 0) return "1";
+  if (log10Val < 6) return Math.round(Math.pow(10, log10Val)).toLocaleString();
+  const exp = Math.floor(log10Val);
+  const man = Math.pow(10, log10Val - exp).toFixed(2);
+  const sup = { "0":"⁰","1":"¹","2":"²","3":"³","4":"⁴","5":"⁵","6":"⁶","7":"⁷","8":"⁸","9":"⁹" };
+  return `${man} × 10${String(exp).split("").map(c => sup[c] || c).join("")}`;
+}
+
+function formatEtaFromLog10(permsLog10, checksPerSec) {
+  const rate = Math.max(100, checksPerSec || 10000);
+  const secLog10 = permsLog10 - Math.log10(rate);
+  if (secLog10 < -3) return "< 1 ms";
+  if (secLog10 < 0) return `${Math.round(Math.pow(10, secLog10) * 1000)} ms`;
+  if (secLog10 < 6) {
+    const s = Math.pow(10, secLog10);
+    if (s < 60) return `${s.toFixed(1)} sec`;
+    if (s < 3600) return `${(s / 60).toFixed(1)} min`;
+    if (s < 86400) return `${(s / 3600).toFixed(1)} hrs`;
+    return `${(s / 86400).toFixed(1)} days`;
+  }
+  const yrLog10 = secLog10 - Math.log10(31557600);
+  if (yrLog10 < 6) return `${Math.round(Math.pow(10, yrLog10)).toLocaleString()} yrs`;
+  return `${formatLog10(yrLog10)} yrs`;
+}
+
 // === Multi-Word Whitelist Pinner + Solver ===
 async function solveWithWhitelistAsync(grid, index, whitelist, seed, maxBacktracks, deadlineMs, shouldStop, onProgress, opts = {}) {
   const t0 = performance.now(), rng = makeRng(seed);
@@ -696,10 +722,15 @@ async function solveWithWhitelistAsync(grid, index, whitelist, seed, maxBacktrac
 
   let solved = false, lastYield = performance.now(), restartBudget = dynamicBlack ? 40 : 250;
   let lastPinResult = { pinned: [], skipped: [] };
+  let rawLog10 = 0, postPinLog10 = 0;
 
   while (!solved) {
+    rawLog10 = 0;
+    for (const s of slots) { const cnt = (index.byLen[s.len] || []).length; if (cnt > 0) rawLog10 += Math.log10(cnt); }
     lastPinResult = initAndPinWhitelist();
     if (!lastPinResult.ok) { reason = "pin_conflict"; break; }
+    postPinLog10 = 0;
+    for (const s of slots) { const c = bitCount(domains[s.id]); if (c > 0) postPinLog10 += Math.log10(c); }
     const restartLimit = Math.min(maxBacktracks, backtracks + restartBudget);
     const firstSid = selectMRV();
     if (!firstSid) { solved = true; reason = "solved"; break; }
@@ -749,7 +780,7 @@ async function solveWithWhitelistAsync(grid, index, whitelist, seed, maxBacktrac
   }
 
   const ms = performance.now() - t0;
-  if (!solved) return { solved: false, reason, backtracks, nodesVisited, ms, grid: curGrid, dynamicBlacksAdded, pinned: lastPinResult.pinned, skipped: lastPinResult.skipped };
+  if (!solved) return { solved: false, reason, backtracks, nodesVisited, ms, grid: curGrid, dynamicBlacksAdded, pinned: lastPinResult.pinned, skipped: lastPinResult.skipped, rawLog10, postPinLog10 };
   const chars = curGrid.rows.map(r => r.split("")), entries = [];
   const pinnedSlotSet = new Set(Object.values(pinnedMap));
   for (const s of slots) {
@@ -757,7 +788,7 @@ async function solveWithWhitelistAsync(grid, index, whitelist, seed, maxBacktrac
     s.cells.forEach(([r, c], p) => { chars[r][c] = we.entry[p]; });
     entries.push({ slot_id: s.id, dir: s.dir, row: s.row, col: s.col, len: s.len, entry: we.entry, score: we.score, isPinned: pinnedSlotSet.has(s.id) });
   }
-  return { solved: true, reason: "solved", seed, masterGrid: chars.map(r => r.join("")), entries, backtracks, nodesVisited, ms, grid: curGrid, dynamicBlacksAdded, pinned: lastPinResult.pinned, skipped: lastPinResult.skipped };
+  return { solved: true, reason: "solved", seed, masterGrid: chars.map(r => r.join("")), entries, backtracks, nodesVisited, ms, grid: curGrid, dynamicBlacksAdded, pinned: lastPinResult.pinned, skipped: lastPinResult.skipped, rawLog10, postPinLog10 };
 }
 
 // === UI Wiring ===
@@ -888,12 +919,15 @@ async function runPinner() {
 function renderSolution(sol) {
   currentSol = sol; activeGrid = sol.grid;
   const grid = activeGrid, H = grid.H, W = grid.W;
+  const rate = sol.ms > 5 ? (sol.nodesVisited / (sol.ms / 1000)) : 5000;
+  const reductionLog = Math.max(0, (sol.rawLog10 || 0) - (sol.postPinLog10 || 0));
   $("metricsBar").innerHTML = `
     <div class="metric"><span>Pinned:</span><b>${sol.pinned.length} words</b></div>
-    <div class="metric"><span>Checked:</span><b>${sol.nodesVisited.toLocaleString()}</b></div>
-    <div class="metric"><span>Backtracks:</span><b>${sol.backtracks}</b></div>
-    <div class="metric"><span>Dynamic #:</span><b>${sol.dynamicBlacksAdded}</b></div>
-    <div class="metric"><span>Time:</span><b>${Math.round(sol.ms)} ms</b></div>
+    <div class="metric"><span>Before Pinning:</span><b>${formatLog10(sol.rawLog10)}</b></div>
+    <div class="metric"><span>After Pin + AC-3:</span><b>${formatLog10(sol.postPinLog10)}</b></div>
+    <div class="metric"><span>Space Reduced:</span><b>${formatLog10(reductionLog)}×</b></div>
+    <div class="metric"><span>Check All ETA:</span><b>${formatEtaFromLog10(sol.postPinLog10, rate)}</b></div>
+    <div class="metric"><span>Checked:</span><b>${sol.nodesVisited.toLocaleString()} (${Math.round(sol.ms)} ms)</b></div>
   `;
 
   const pinCells = new Set();
